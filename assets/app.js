@@ -43,96 +43,6 @@ document.addEventListener('error', (e) => {
 
 const BAND_COLORS = ['#7a4a1f', '#111', '#d22', '#f08a1c', '#e8c51a', '#2a9a49', '#036d94', '#7d3cc2'];
 
-/* ---------- Hero-Geschichte: Energie von Station A nach Station B ---------- */
-const STAGE = {
-  // Schritt 1: Varistor fängt einen Überspannungs-Stoß ab
-  schutz: `
-    <text class="rail" x="98" y="62">L</text><text class="rail" x="98" y="184">N</text>
-    <path class="w" d="M90 70H190M230 70H510M90 160H510"/>
-    <rect class="part" x="190" y="61" width="40" height="18" rx="2"/><path class="w" d="M194 70H226"/>
-    <text class="lbl" x="210" y="54">Sicherung</text>
-    <path class="w" d="M330 70V96M330 134V160"/>
-    <rect class="part var-body" x="318" y="96" width="24" height="38" rx="2"/><path class="part-line" d="M308 142H314L352 90"/>
-    <rect class="vglow" x="312" y="90" width="36" height="50" rx="6"/>
-    <text class="lbl" x="362" y="104" style="text-anchor:start">Varistor</text>
-    <path class="flow" d="M90 70H510"/><path class="flow" d="M510 160H90"/>
-    <path class="bolt" d="M118 22L104 46H114L106 64L126 36H115L122 22Z"/>
-    <path class="surge" pathLength="1000" d="M90 70H330V160H90"/>
-    <path class="surge-rest" pathLength="1000" d="M330 70H510"/>`,
-  // Schritt 2: X-/Y-Kondensatoren und stromkompensierte Drossel
-  entstoerung: `
-    <text class="rail" x="98" y="62">L</text><text class="rail" x="98" y="184">N</text>
-    <path class="w" d="M90 70H280M360 70H510M90 160H280M360 160H510"/>
-    <path class="w" d="M280 70a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0M280 160a10 10 0 0 0 20 0a10 10 0 0 0 20 0a10 10 0 0 0 20 0a10 10 0 0 0 20 0"/>
-    <path class="part-line" d="M282 108H358M282 122H358"/>
-    <text class="lbl" x="320" y="48">Stromkomp. Drossel</text>
-    <path class="w" d="M175 70V106M175 124V160"/><path class="part-line" d="M161 106H189M161 124H189"/>
-    <text class="lbl" x="175" y="196">X-Kondensator</text>
-    <path class="w" d="M430 70V92M430 138V160M430 100V115H470M430 130V115"/><path class="part-line" d="M418 92H442M418 100H442M418 130H442M418 138H442"/>
-    <path class="part-line" d="M470 107V123M476 110V120M482 113V117"/>
-    <text class="lbl" x="440" y="196">Y-Kondensatoren</text>
-    <path class="noise" d="M90 70l8-9l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l6-9"/>
-    <path class="noise" d="M90 160l8 9l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l8-18l8 18l6 9"/>
-    <path class="flow" d="M360 70H510"/><path class="flow" d="M510 160H360"/>`,
-  // Schritt 3: Gleichrichter + Elektrolytkondensator
-  glaettung: `
-    <text class="rail" x="98" y="62">L</text><text class="rail" x="98" y="184">N</text>
-    <path class="w" d="M90 70H190M90 160H190M270 70H510M270 160H510"/>
-    <rect class="part" x="190" y="55" width="80" height="120" rx="3"/>
-    <path class="part-line" d="M230 85L260 115L230 145L200 115Z"/><path class="part-line" d="M214 99l10 0l-5 7zM236 99l10 0l-5 7z"/>
-    <text class="lbl" x="230" y="196">Gleichrichter</text>
-    <text class="rail" x="282" y="62">+</text><text class="rail" x="282" y="184">−</text>
-    <path class="w" d="M370 70V100M370 116V160"/><path class="part-line" d="M352 100H388"/><path class="part-line" d="M352 118Q370 108 388 118"/>
-    <path class="part-line" d="M350 86H358M354 82V90"/>
-    <rect class="fill-track" x="400" y="84" width="10" height="62"/><rect class="cap-fill" x="400" y="84" width="10" height="62"/>
-    <text class="lbl" x="420" y="196">Elko</text>
-    <path class="flow ac" d="M90 70H190"/><path class="flow ac" d="M190 160H90"/>
-    <path class="flow" d="M270 70H510"/><path class="flow" d="M510 160H270"/>`,
-  // Schritt 4: Tiefsetzsteller mit Speicherdrossel
-  wandler: `
-    <text class="rail" x="98" y="62">+ 325 V</text><text class="rail" x="98" y="184">−</text>
-    <path class="w" d="M90 70H160M200 70H280M370 70H510M90 160H510"/>
-    <line class="sw" x1="160" y1="70" x2="198" y2="70"/><circle class="node" cx="160" cy="70" r="3"/><circle class="node" cx="200" cy="70" r="3"/>
-    <text class="lbl" x="180" y="48">Schalter</text>
-    <path class="w" d="M240 70V104M240 126V160"/><path class="part-line" d="M228 126H252L240 106ZM228 104H252"/>
-    <path class="w ind" d="M280 70a11 11 0 0 1 22.5 0a11 11 0 0 1 22.5 0a11 11 0 0 1 22.5 0a11 11 0 0 1 22.5 0"/>
-    <text class="lbl" x="325" y="44">Speicherdrossel</text>
-    <path class="w" d="M440 70V106M440 124V160"/><path class="part-line" d="M426 106H454M426 124H454"/>
-    <text class="lbl" x="440" y="196">Ausgangskondensator</text>
-    <path class="flow pwm" d="M90 70H280"/><path class="flow" d="M370 70H510"/><path class="flow" d="M510 160H90"/>`
-};
-
-function story(a) {
-  const sz = a.szenen || [];
-  if (!sz.length) return '';
-  const st = a.stationen || {};
-  const num = (v) => esc(String(v));
-  return `<div class="story" data-story>
-    <div class="story-tabs" role="tablist" aria-label="Schritte">${sz.map((z, i) =>
-      `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-go="${i}"><span class="no">0${i + 1}</span><span class="tt">${esc(z.titel)}</span><i class="bar"></i></button>`).join('')}</div>
-    <div class="story-stage"><svg viewBox="0 0 600 210" role="img" aria-label="Schaltbild: Energie fließt von ${esc(st.a?.name || 'Station A')} zu ${esc(st.b?.name || 'Station B')}">
-      <g class="station"><rect x="20" y="38" width="70" height="146" rx="4"/>
-        <path class="part-line" d="M55 54L43 104M55 54L67 104M46 68H64M44 84H66M48 70L62 86M62 70L48 86"/>
-        <path class="sine" d="M37 140q4.5-10 9 0t9 0t9 0t9 0"/>
-        <text class="st-name" x="55" y="166">${esc(st.a?.name || 'Station A')}</text></g>
-      <g class="station"><rect x="510" y="38" width="70" height="146" rx="4"/>
-        <rect class="screen" x="518" y="52" width="54" height="30" rx="2"/><text class="geraet" x="545" y="72">–</text>
-        <circle class="led" cx="545" cy="100" r="4"/>
-        <rect class="part" x="530" y="116" width="30" height="22" rx="2"/><path class="part-line" d="M535 112V116M545 112V116M555 112V116M535 138V142M545 138V142M555 138V142"/>
-        <text class="st-name" x="545" y="166">${esc(st.b?.name || 'Station B')}</text></g>
-      ${sz.map((z, i) => `<g class="scene${i ? '' : ' on'}" data-i="${i}">${STAGE[z.typ] || ''}</g>`).join('')}
-    </svg>
-    <div class="st-sub"><span>${esc(st.a?.text || '')}</span><span>${esc(st.b?.text || '')}</span></div></div>
-    ${sz.map((z, i) => `<div class="story-vals${i ? '' : ' on'}" data-i="${i}">${(z.werte || []).map(w =>
-      `<div class="val"><small>${esc(w.label)}</small><b><span data-von="${num(w.von)}" data-bis="${num(w.bis)}" data-dez="${num(w.nachkomma || 0)}"${w.am_geraet ? ' data-geraet' : ''}>${esc(Number(w.bis).toLocaleString('de-DE'))}</span> <em>${esc(w.einheit || '')}</em></b></div>`).join('')}</div>`).join('')}
-    <div class="story-scope"><canvas aria-hidden="true"></canvas><div class="legend"></div></div>
-    ${sz.map((z, i) => `<div class="story-cap${i ? '' : ' on'}" data-i="${i}" data-typ="${esc(z.typ)}"><h3>${esc(z.ueberschrift || z.titel)}</h3><p>${esc(z.text)}</p>
-      ${(z.bauteile || []).length ? `<div class="chips">${z.bauteile.map(b => `<a href="#/produkte">${esc(b)}</a>`).join('')}</div>` : ''}</div>`).join('')}
-    <div class="story-ctrl"><button type="button" data-prev aria-label="Vorheriger Schritt">‹</button><button type="button" data-play aria-label="Pause">❚❚</button><button type="button" data-next aria-label="Nächster Schritt">›</button>
-      ${a.hinweis_werte ? `<span class="story-note">${esc(a.hinweis_werte)}</span>` : ''}</div>
-  </div>`;
-}
-
 /* ---------- Schaltzeichen für die Produktkacheln ---------- */
 const SYM = {
   cap: '<path d="M3 16H13M19 16H29M13 7V25M19 7V25"/>',
@@ -166,7 +76,7 @@ const R = {
       <h1>${zeilen.map((z, i) => `<span class="ln"><span style="--i:${i}">${esc(z)}</span></span>`).join('')}</h1>
       <p class="hero-text">${esc(a.text)}</p>
       <div class="btns">${(a.buttons || []).map((b, i) => btn(b, i ? 'ghost' : '')).join('')}</div></div>
-      <div class="fig">${story(a)}</div></div>
+      <div class="fig">${window.beckmannStory ? window.beckmannStory(a) : ''}</div></div>
       ${(a.kennzahlen || []).length ? `<div class="wrap"><ul class="hero-stats">${a.kennzahlen.map((k, i) =>
         `<li style="--i:${i}"><b data-count>${esc(k.wert)}</b><small>${esc(k.label)}</small></li>`).join('')}</ul></div>` : ''}
     </section>`;

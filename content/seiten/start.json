@@ -35,144 +35,204 @@
           "label": "Antwort auf Anfragen"
         }
       ],
-      "stationen": {
-        "a": {
-          "name": "Station A",
-          "text": "Station A · Stromnetz 230 V~"
-        },
-        "b": {
-          "name": "Station B",
-          "text": "Station B · Ihr Gerät"
-        }
-      },
       "hinweis_werte": "Beispielwerte zur Veranschaulichung",
       "szenen": [
         {
-          "typ": "schutz",
-          "titel": "Schützen",
-          "ueberschrift": "Überspannung abfangen",
-          "text": "Ein Blitzeinschlag schickt einen Stoß von mehreren tausend Volt ins Netz. Der Varistor wird schlagartig leitend, leitet den Stoß ab und begrenzt die Spannung, die beim Gerät ankommt.",
+          "typ": "kraftwerk",
+          "titel": "Kraftwerk",
+          "zoom": [
+            600,
+            120
+          ],
+          "ueberschrift": "Alles beginnt im Kraftwerk",
+          "text": "Der Generator erzeugt Strom mit 21.000 Volt. Ein Maschinentransformator hebt die Spannung auf 380.000 Volt an, damit über weite Strecken möglichst wenig verloren geht.",
           "bauteile": [
-            "Varistoren",
-            "TVS-Dioden",
-            "Ableiter"
+            "Transformatoren / Übertrager",
+            "Leistungskondensatoren"
           ],
           "werte": [
             {
-              "label": "Netzspannung",
-              "von": 230,
-              "bis": 230,
-              "einheit": "V~"
-            },
-            {
-              "label": "Stoß ohne Schutz",
-              "von": 4000,
-              "bis": 4000,
+              "label": "Spannung",
+              "von": 21000,
+              "bis": 380000,
               "einheit": "V"
             },
             {
-              "label": "Spitze am Gerät",
-              "von": 4000,
-              "bis": 710,
-              "einheit": "V",
-              "am_geraet": true
+              "label": "Frequenz",
+              "von": 50,
+              "bis": 50,
+              "einheit": "Hz"
+            },
+            {
+              "label": "Eingespeist",
+              "von": 100,
+              "bis": 100,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
             }
           ]
         },
         {
-          "typ": "entstoerung",
-          "titel": "Entstören",
-          "ueberschrift": "Störungen herausfiltern",
-          "text": "Motoren und Schaltnetzteile erzeugen hochfrequente Störungen. X- und Y-Kondensatoren und eine stromkompensierte Drossel halten sie vom Netz und vom Gerät fern.",
+          "typ": "umspannung",
+          "titel": "Netz",
+          "zoom": [
+            560,
+            262
+          ],
+          "ueberschrift": "Drei Transformatoren, drei Stufen",
+          "text": "Umspannwerke senken die Spannung Schritt für Schritt: 380 kV auf 110 kV, dann auf 20 kV, und die Ortsnetzstation im Viertel macht daraus 230 V. Jede Stufe kostet ein wenig Energie als Wärme.",
+          "bauteile": [
+            "Transformatoren / Übertrager",
+            "Ableiter",
+            "Varistoren"
+          ],
+          "werte": [
+            {
+              "label": "Spannung",
+              "von": 380000,
+              "bis": 230,
+              "stufen": [
+                380000,
+                110000,
+                20000,
+                230
+              ],
+              "einheit": "V"
+            },
+            {
+              "label": "Verlust",
+              "von": 0,
+              "bis": 5,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Kommt an",
+              "von": 100,
+              "bis": 95,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "haus",
+          "titel": "Haus",
+          "zoom": [
+            449,
+            241
+          ],
+          "ueberschrift": "Über Zähler und Sicherungen ins Haus",
+          "text": "Am Hausanschluss geht es durch den Zähler und die Sicherungen in die Leitungen. Ein Klick am Lichtschalter, und die Lampe leuchtet. An der Steckdose stehen 230 V bereit.",
           "bauteile": [
             "Entstör-Kondensatoren (X und Y)",
-            "Stromkompensierte Drosseln"
+            "Varistoren",
+            "PTC-Thermistoren"
           ],
           "werte": [
             {
-              "label": "Störpegel vorher",
-              "von": 78,
-              "bis": 78,
-              "einheit": "dBµV"
-            },
-            {
-              "label": "Dämpfung",
-              "von": 0,
-              "bis": 40,
-              "einheit": "dB"
-            },
-            {
-              "label": "Störpegel nachher",
-              "von": 78,
-              "bis": 38,
-              "einheit": "dBµV",
-              "am_geraet": true
-            }
-          ]
-        },
-        {
-          "typ": "glaettung",
-          "titel": "Glätten",
-          "ueberschrift": "Aus Wechsel- wird Gleichspannung",
-          "text": "Der Gleichrichter klappt die Sinuswelle nach oben. Der Elektrolytkondensator speichert Energie und füllt die Lücken, bis eine fast glatte Gleichspannung übrig bleibt.",
-          "bauteile": [
-            "Aluminium-Elektrolyt-Kondensatoren",
-            "DC-Link-Kondensatoren"
-          ],
-          "werte": [
-            {
-              "label": "Elko geladen",
-              "von": 0,
-              "bis": 100,
-              "einheit": "%"
-            },
-            {
-              "label": "Restwelligkeit",
-              "von": 325,
-              "bis": 9,
+              "label": "Spannung",
+              "von": 230,
+              "bis": 230,
               "einheit": "V"
             },
-            {
-              "label": "Gleichspannung",
-              "von": 0,
-              "bis": 325,
-              "einheit": "V DC",
-              "am_geraet": true
-            }
-          ]
-        },
-        {
-          "typ": "wandler",
-          "titel": "Wandeln",
-          "ueberschrift": "Genau die Spannung, die das Gerät braucht",
-          "text": "Ein Schalter taktet hunderttausendmal pro Sekunde. Die Speicherdrossel macht aus den Pulsen einen gleichmäßigen Strom, der Ausgangskondensator hält 24 V stabil.",
-          "bauteile": [
-            "Induktivitäten / Drosseln & Spulen",
-            "Polymer-Kondensatoren"
-          ],
-          "werte": [
             {
               "label": "Strom",
               "von": 0,
-              "bis": 5,
-              "einheit": "A"
+              "bis": 0.41,
+              "einheit": "A",
+              "nachkomma": 2
             },
+            {
+              "label": "An der Steckdose",
+              "von": 95,
+              "bis": 94.5,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "geraet",
+          "titel": "Gerät",
+          "zoom": [
+            311,
+            150
+          ],
+          "ueberschrift": "Fernseher und Radio gehen an",
+          "text": "Der Fernseher nimmt rund 88 W auf, das Radio 6,5 W. Doch Bildschirm, Chips und Lautsprecher brauchen keine 230 V Wechselspannung, sondern kleine, saubere Gleichspannungen. Was passiert im Inneren?",
+          "bauteile": [
+            "Stromkompensierte Drosseln",
+            "Entstör-Kondensatoren (X und Y)"
+          ],
+          "werte": [
+            {
+              "label": "Fernseher",
+              "von": 0,
+              "bis": 88,
+              "einheit": "W"
+            },
+            {
+              "label": "Radio",
+              "von": 0,
+              "bis": 6.5,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Gesamt",
+              "von": 0,
+              "bis": 94.5,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
+            }
+          ]
+        },
+        {
+          "typ": "platine",
+          "titel": "Platine",
+          "zoom": [
+            336,
+            130
+          ],
+          "ueberschrift": "Im Netzteil auf der Platine",
+          "text": "Sicherung und Varistor schützen, der Gleichrichter macht Gleichstrom, der Elko glättet. Transistor, Trafo und Drossel wandeln auf 12 V, der Chip verteilt die Energie. Dabei entsteht Wärme.",
+          "bauteile": [
+            "Varistoren",
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Transformatoren / Übertrager",
+            "Induktivitäten / Drosseln & Spulen"
+          ],
+          "werte": [
             {
               "label": "Wirkungsgrad",
               "von": 0,
-              "bis": 94,
+              "bis": 88,
               "einheit": "%"
             },
             {
-              "label": "Ausgang",
+              "label": "Wärme",
               "von": 0,
-              "bis": 24,
-              "einheit": "V DC",
-              "am_geraet": true
+              "bis": 11.3,
+              "einheit": "W",
+              "nachkomma": 1
+            },
+            {
+              "label": "Im Gerät genutzt",
+              "von": 94.5,
+              "bis": 83.2,
+              "einheit": "W",
+              "nachkomma": 1,
+              "leistung": true
             }
           ]
         }
-      ]
+      ],
+      "leistung_label": "Leistung unterwegs"
     },
     {
       "typ": "teaser",

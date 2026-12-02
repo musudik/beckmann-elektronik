@@ -47,16 +47,16 @@ In allen längeren Texten gilt:
 - `- Punkt` = Aufzählungspunkt
 - Web-Adressen und E-Mail-Adressen werden automatisch zu Links
 
-## Startseite: Animation „Von Station A zu Station B“
+## Startseite: Animation „Der Weg des Stroms“
 
-Die Animation im Kopfbereich erzählt in vier Schritten, wie Energie vom Stromnetz (Station A) zum Gerät (Station B) kommt und welche passiven Bauteile dabei helfen: Schützen, Entstören, Glätten, Wandeln.
-Alle Texte stehen in `content/seiten/start.json` beim Abschnitt `hero`:
+Die Animation im Kopfbereich zoomt in fünf Schritten immer tiefer hinein: Kraftwerk → Netz mit drei Transformatoren → Haus (Zähler, Sicherungen, Lichtschalter) → Fernseher und Radio → Platine im Netzteil. (Zwei weitere Zeichnungen, `bauteile` und `bilanz`, sind in `assets/story.js` vorhanden, aber nicht eingebunden.) Die Leiste „Leistung unterwegs“ zeigt, wie viel von den 100 W aus dem Kraftwerk noch übrig ist.
+Alle Texte stehen in `content/seiten/start.json` beim Abschnitt `hero` unter `szenen`:
 
-- `stationen`: Namen und Beschriftung von Station A und B
-- `szenen`: pro Schritt `titel` (Reiter), `ueberschrift`, `text`, `bauteile` (Links zum Produktbereich) und `werte`
-- `werte`: je Anzeige `label`, `von`, `bis`, `einheit`. Die Zahl läuft während des Schritts von `von` nach `bis`. `"am_geraet": true` zeigt den Wert zusätzlich im Display von Station B. `nachkomma` legt Nachkommastellen fest.
-- `typ` bestimmt Schaltbild und Oszilloskop (`schutz`, `entstoerung`, `glaettung`, `wandler`) und sollte nicht geändert werden. Schritte lassen sich weglassen oder umsortieren.
-- `hinweis_werte`: der kleine Hinweis, dass es Beispielwerte sind
+- `titel` (Reiter), `ueberschrift`, `text`, `bauteile` (Links zum Produktbereich)
+- `werte`: je Anzeige `label`, `von`, `bis`, `einheit`, optional `nachkomma`. Die Zahl läuft während des Schritts von `von` nach `bis`. `stufen` lässt sie stattdessen in Sprüngen laufen (z. B. 380.000 → 110.000 → 20.000 → 230 V). `"leistung": true` steuert die Leiste „Leistung unterwegs“.
+- Szene `bilanz`: unter `bilanz` stehen Startwert, die einzelnen Verluste und die Beschriftung. Die Grafik und der Endwert werden daraus berechnet.
+- `typ` legt die Zeichnung fest (`kraftwerk`, `umspannung`, `haus`, `geraet`, `platine`, `bauteile`, `bilanz`) und sollte nicht geändert werden. Szenen lassen sich weglassen oder umsortieren. `zoom` ist der Punkt, in den beim Weiterschalten hineingezoomt wird.
+- Die kleinen Beschriftungen in den Zeichnungen (z. B. „Zähler“) stehen in `assets/story.js`.
 
 ## Startseite: Kennzahlen und Produktkacheln
 
