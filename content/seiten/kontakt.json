@@ -1,0 +1,21 @@
+{
+  "titel": "Kontakt",
+  "abschnitte": [
+    {
+      "typ": "seitenkopf",
+      "ueberschrift": "Beckmann Kontakte",
+      "text": "Service muss Ihrem Nutzen dienen. Vom Muster bis zur Serie begleiten wir Sie durch alle Phasen der Entwicklung. Ob per Telefon, Video-Call oder vor Ort."
+    },
+    {
+      "typ": "personen",
+      "ueberschrift": "Vertrieb",
+      "text": "Nehmen Sie Kontakt mit unseren regionalen Vertriebsleitern auf",
+      "eintraege": [
+        { "region": "Baden-Württemberg", "name": "Michael Beckmann", "rolle": "Geschäftsführer", "telefon": "+49 (0) 8131 3118-15", "email": "mbeckmann@beckmann-elektronik.de", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/06/DSC04169-683x1024-1.jpg" },
+        { "region": "Bayern", "name": "Dimitri Bleile", "rolle": "Gebietsleiter", "telefon": "+49 (0) 8131 3118-31", "email": "dimitri.bleile@beckmann-elektronik.de", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Dimitri_Bleile_4-Sales-manager-Bavaria-scaled-1024x768.jpg" },
+        { "region": "Norddeutschland", "name": "Christian Schönwald", "rolle": "Gebietsleiter", "telefon": "+49 (0) 8131 3118-43", "email": "christian.schoenwald@beckmann-elektronik.de", "bild": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/Christian-Schonwald-scaled-1024x576.jpg" }
+      ]
+    },
+    { "typ": "kontakt-formular", "ueberschrift": "Kontakt" }
+  ]
+}

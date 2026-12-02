@@ -1,0 +1,171 @@
+{
+  "titel": "Beckmann Elektronik – Spezialist für passive Bauelemente",
+  "abschnitte": [
+    {
+      "typ": "hero",
+      "ueberschrift": "Zuhören. Nachdenken. Mitdenken.",
+      "unterzeile": "Spezialist für passive Bauelemente",
+      "text": "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
+      "buttons": [
+        {
+          "label": "Produkte ansehen",
+          "link": "#/produkte"
+        },
+        {
+          "label": "Kontakt",
+          "link": "#/kontakt"
+        }
+      ],
+      "video": "https://beckmann-elektronik.de/wp-content/uploads/2023/09/SaveTube.io-Beckmann-Home-Final-ohne-Thomas-Baisch-und-Dave-06-09-2023.mp4",
+      "kennzahlen": [
+        {
+          "wert": "49.800+",
+          "label": "Artikel im Katalog"
+        },
+        {
+          "wert": "15",
+          "label": "Hersteller"
+        },
+        {
+          "wert": "25",
+          "label": "Produktgruppen"
+        },
+        {
+          "wert": "24 h",
+          "label": "Antwort auf Anfragen"
+        }
+      ]
+    },
+    {
+      "typ": "teaser",
+      "eintraege": [
+        {
+          "titel": "Produkte",
+          "text": "Passive Elektronik in einem aktiven Zeitalter; die Brücke zwischen der Zukunft und heute.",
+          "link": "#/produkte"
+        },
+        {
+          "titel": "Lösungen",
+          "text": "Ein hochgradig anpassungsfähiges Logistik- und Vertriebszentrum, das sich an jeden Bedarf anpasst, sowie entsprechende Schulungen, um alle auf den neuesten Stand zu bringen.",
+          "link": "#/loesungen"
+        },
+        {
+          "titel": "Über uns",
+          "text": "Bei Beckmann Elektronik steht der Mensch im Vordergrund. So können wir uns auf die Bedürfnisse der Industrie einstellen, bevor sie entstehen.",
+          "link": "#/ueber-uns"
+        },
+        {
+          "titel": "Hersteller",
+          "text": "Gemeinsam gestalten wir die Zukunft der Industrie, während sie geschieht.",
+          "link": "#/hersteller"
+        },
+        {
+          "titel": "Kontakt",
+          "text": "Kontaktieren Sie das Beckmann Elektronik Team noch heute.",
+          "link": "#/kontakt"
+        }
+      ]
+    },
+    {
+      "typ": "kategorien",
+      "kicker": "Produktportfolio",
+      "ueberschrift": "Elektronische Bauteile – Ihr Spezialist für passive elektronische Komponenten",
+      "einleitung": "Wir versorgen unsere Lieferanten aktiv mit Vertrauen. Verbindungen und Beziehungen sind ein fortlaufender Prozess. Wir investieren viel Zeit in den Aufbau von Vertrauen und Wissen zum Nutzen unserer Kunden",
+      "absaetze": [
+        "Zu unseren Geschäftspartnern zählen einige der weltweit führenden Unternehmen in der Entwicklung und Herstellung von passiven elektronischen Bauelementen. Wir betrachten es als ein Privileg, ihr langfristiger Geschäftspartner zu sein und mit dem Vertrieb ihrer Produkte betraut zu werden.",
+        "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
+        "Wir bauen eine Wissensbasis auf, auf die Sie sich verlassen können, um Ihre Anwendung zum Leben zu erwecken.",
+        "Wir arbeiten gemeinsam mit jedem unserer Kunden, um ähnliche dauerhafte Beziehungen aufzubauen, und all das beginnt hier."
+      ],
+      "gruppen": [
+        {
+          "titel": "Kondensatoren",
+          "eintraege": [
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "Keramik-Kondensatoren",
+            "DC-Link-Kondensatoren",
+            "Doppelschicht-Kondensatoren",
+            "Entstör-Kondensatoren (X und Y)",
+            "Folien-Kondensatoren",
+            "Metall-Papier-Kondensatoren",
+            "Polymer-Kondensatoren",
+            "Polymer-Hybrid-Kondensatoren",
+            "Leistungskondensatoren",
+            "Tantal-Kondensatoren"
+          ]
+        },
+        {
+          "titel": "Induktive Bauteile & Ferrite",
+          "eintraege": [
+            "Stromkompensierte Drosseln",
+            "Datenleitungsdrosseln",
+            "Ferrite Chip Beads",
+            "Ferrite & Zubehör",
+            "Induktivitäten / Drosseln & Spulen",
+            "PFC-Drosseln",
+            "Transformatoren / Übertrager",
+            "Ladespulen"
+          ]
+        },
+        {
+          "titel": "Schutzbauteile & Sensoren",
+          "eintraege": [
+            "NTC-Thermistoren",
+            "PTC-Thermistoren",
+            "Ableiter",
+            "Temperatursensoren",
+            "TVS-Dioden",
+            "Varistoren"
+          ]
+        }
+      ],
+      "button": {
+        "label": "Produkte ansehen",
+        "link": "#/produkte"
+      }
+    },
+    {
+      "typ": "schritte",
+      "ueberschrift": "Beckmann Elektronik",
+      "eintraege": [
+        {
+          "titel": "Es dreht sich alles um Menschen",
+          "text": "Jedes Unternehmen dreht sich um den Menschen. Wir glauben, dass der Aufbau einer gemeinsamen Vertrauens- und Wissensgrundlage dazu beiträgt, das Beste aus uns allen herauszuholen. Wir identifizieren Stärken und mögliche Wissenslücken für jeden unserer Kunden – und helfen, ihre Bedürfnisse genau zu identifizieren und zu erfüllen."
+        },
+        {
+          "titel": "Lieferkette und mehr",
+          "text": "Für viele besteht die Lieferkette lediglich aus Schritten, die erforderlich sind, bevor Ihr Produkt mit einem Kunden interagieren kann. Bei Beckmann ist es mehr. Ähnlich wie wir mit unseren Kunden interagieren, ist die ideale Lieferkette für den Kunden intuitiv und erfüllt seine Bedürfnisse, sobald sie entstehen."
+        },
+        {
+          "titel": "Know-how zu Ihrem Vorteil nutzen",
+          "text": "Die optimalen Lösungen erfordern die Zusammenarbeit von Experten aus allen Bereichen. Bei Beckmann hilft jeder Spezialist beim Brainstorming unserer Entscheidungen. Vom Einkauf bis zu den Ingenieuren und jedem Schritt dazwischen hilft unser vereintes Know-how, diese Lösungen zu entwickeln und dem Kunden zu präsentieren."
+        },
+        {
+          "titel": "Teil Ihres Unternehmens sein",
+          "text": "Indem wir Gedanken und Lösungen präsentieren und gemeinsam mit unserem Kunden denken, finalisieren wir die Entscheidung und gehen mit dem tiefen Verständnis ein, dass wir bei Beckmann ein integrativer Teil unserer Kundenlieferkette und damit des Markterfolgs sind."
+        },
+        {
+          "titel": "Kontinuierlich im Dienste unserer Kunden",
+          "text": "Unser Service bei Beckmann ist ein nie endender Prozess. Unsere engen Beziehungen zu unseren Kunden und unser fundiertes Wissen über deren Projekt helfen uns, uns an neue Variablen anzupassen, wenn sie auftauchen. Wir engagieren uns proaktiv und werden mit unseren Kunden in Kontakt treten und mit ihnen zusammenarbeiten, um die beste Reaktion auf jede Situation zu ermitteln."
+        },
+        {
+          "titel": "Wert bei jedem Schritt",
+          "text": "Wir bemühen uns, jeder Interaktion, die wir mit unseren Kunden haben, einen Mehrwert zu verleihen. Um ihr eigenes Verständnis zu erweitern, bieten wir Inhouse-Workshops für Kundeningenieure an, um sich ihrer Herausforderung zu stellen und ihnen das praktische Wissen über die verfügbaren Lösungen zu vermitteln. Unsere enge Beziehung zu Herstellern ermöglicht es uns, Lösungen selbst für die spezifischsten Anwendungen zu entwickeln. Gemeinsam können wir einzigartige, kostengünstige Lösungen finden, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind."
+        }
+      ],
+      "link": {
+        "label": "Kontakt",
+        "link": "#/kontakt"
+      }
+    },
+    {
+      "typ": "baustein",
+      "name": "meilensteine"
+    },
+    {
+      "typ": "blog-vorschau",
+      "ueberschrift": "Publikationen",
+      "anzahl": 5
+    }
+  ]
+}

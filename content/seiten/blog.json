@@ -1,0 +1,7 @@
+{
+  "titel": "Blog",
+  "abschnitte": [
+    { "typ": "seitenkopf", "ueberschrift": "Blog Publikationen", "text": "Immer im Dialog mit unseren Kunden." },
+    { "typ": "blog-liste" }
+  ]
+}

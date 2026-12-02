@@ -1,0 +1,7 @@
+{
+  "titel": "FAQ",
+  "abschnitte": [
+    { "typ": "seitenkopf", "ueberschrift": "Frequently Asked Questions", "text": "" },
+    { "typ": "produktwissen", "ueberschrift": "" }
+  ]
+}
