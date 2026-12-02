@@ -47,6 +47,17 @@ In allen längeren Texten gilt:
 - `- Punkt` = Aufzählungspunkt
 - Web-Adressen und E-Mail-Adressen werden automatisch zu Links
 
+## Startseite: Animation „Von Station A zu Station B“
+
+Die Animation im Kopfbereich erzählt in vier Schritten, wie Energie vom Stromnetz (Station A) zum Gerät (Station B) kommt und welche passiven Bauteile dabei helfen: Schützen, Entstören, Glätten, Wandeln.
+Alle Texte stehen in `content/seiten/start.json` beim Abschnitt `hero`:
+
+- `stationen`: Namen und Beschriftung von Station A und B
+- `szenen`: pro Schritt `titel` (Reiter), `ueberschrift`, `text`, `bauteile` (Links zum Produktbereich) und `werte`
+- `werte`: je Anzeige `label`, `von`, `bis`, `einheit`. Die Zahl läuft während des Schritts von `von` nach `bis`. `"am_geraet": true` zeigt den Wert zusätzlich im Display von Station B. `nachkomma` legt Nachkommastellen fest.
+- `typ` bestimmt Schaltbild und Oszilloskop (`schutz`, `entstoerung`, `glaettung`, `wandler`) und sollte nicht geändert werden. Schritte lassen sich weglassen oder umsortieren.
+- `hinweis_werte`: der kleine Hinweis, dass es Beispielwerte sind
+
 ## Startseite: Kennzahlen und Produktkacheln
 
 - Die vier Kennzahlen unten im großen Kopfbereich stehen in `content/seiten/start.json` beim Abschnitt `hero` unter `kennzahlen` (`wert` und `label`). Zahlen zählen beim Laden automatisch hoch; Zusätze wie `+` oder ` h` bleiben stehen.

@@ -34,6 +34,144 @@
           "wert": "24 h",
           "label": "Antwort auf Anfragen"
         }
+      ],
+      "stationen": {
+        "a": {
+          "name": "Station A",
+          "text": "Station A · Stromnetz 230 V~"
+        },
+        "b": {
+          "name": "Station B",
+          "text": "Station B · Ihr Gerät"
+        }
+      },
+      "hinweis_werte": "Beispielwerte zur Veranschaulichung",
+      "szenen": [
+        {
+          "typ": "schutz",
+          "titel": "Schützen",
+          "ueberschrift": "Überspannung abfangen",
+          "text": "Ein Blitzeinschlag schickt einen Stoß von mehreren tausend Volt ins Netz. Der Varistor wird schlagartig leitend, leitet den Stoß ab und begrenzt die Spannung, die beim Gerät ankommt.",
+          "bauteile": [
+            "Varistoren",
+            "TVS-Dioden",
+            "Ableiter"
+          ],
+          "werte": [
+            {
+              "label": "Netzspannung",
+              "von": 230,
+              "bis": 230,
+              "einheit": "V~"
+            },
+            {
+              "label": "Stoß ohne Schutz",
+              "von": 4000,
+              "bis": 4000,
+              "einheit": "V"
+            },
+            {
+              "label": "Spitze am Gerät",
+              "von": 4000,
+              "bis": 710,
+              "einheit": "V",
+              "am_geraet": true
+            }
+          ]
+        },
+        {
+          "typ": "entstoerung",
+          "titel": "Entstören",
+          "ueberschrift": "Störungen herausfiltern",
+          "text": "Motoren und Schaltnetzteile erzeugen hochfrequente Störungen. X- und Y-Kondensatoren und eine stromkompensierte Drossel halten sie vom Netz und vom Gerät fern.",
+          "bauteile": [
+            "Entstör-Kondensatoren (X und Y)",
+            "Stromkompensierte Drosseln"
+          ],
+          "werte": [
+            {
+              "label": "Störpegel vorher",
+              "von": 78,
+              "bis": 78,
+              "einheit": "dBµV"
+            },
+            {
+              "label": "Dämpfung",
+              "von": 0,
+              "bis": 40,
+              "einheit": "dB"
+            },
+            {
+              "label": "Störpegel nachher",
+              "von": 78,
+              "bis": 38,
+              "einheit": "dBµV",
+              "am_geraet": true
+            }
+          ]
+        },
+        {
+          "typ": "glaettung",
+          "titel": "Glätten",
+          "ueberschrift": "Aus Wechsel- wird Gleichspannung",
+          "text": "Der Gleichrichter klappt die Sinuswelle nach oben. Der Elektrolytkondensator speichert Energie und füllt die Lücken, bis eine fast glatte Gleichspannung übrig bleibt.",
+          "bauteile": [
+            "Aluminium-Elektrolyt-Kondensatoren",
+            "DC-Link-Kondensatoren"
+          ],
+          "werte": [
+            {
+              "label": "Elko geladen",
+              "von": 0,
+              "bis": 100,
+              "einheit": "%"
+            },
+            {
+              "label": "Restwelligkeit",
+              "von": 325,
+              "bis": 9,
+              "einheit": "V"
+            },
+            {
+              "label": "Gleichspannung",
+              "von": 0,
+              "bis": 325,
+              "einheit": "V DC",
+              "am_geraet": true
+            }
+          ]
+        },
+        {
+          "typ": "wandler",
+          "titel": "Wandeln",
+          "ueberschrift": "Genau die Spannung, die das Gerät braucht",
+          "text": "Ein Schalter taktet hunderttausendmal pro Sekunde. Die Speicherdrossel macht aus den Pulsen einen gleichmäßigen Strom, der Ausgangskondensator hält 24 V stabil.",
+          "bauteile": [
+            "Induktivitäten / Drosseln & Spulen",
+            "Polymer-Kondensatoren"
+          ],
+          "werte": [
+            {
+              "label": "Strom",
+              "von": 0,
+              "bis": 5,
+              "einheit": "A"
+            },
+            {
+              "label": "Wirkungsgrad",
+              "von": 0,
+              "bis": 94,
+              "einheit": "%"
+            },
+            {
+              "label": "Ausgang",
+              "von": 0,
+              "bis": 24,
+              "einheit": "V DC",
+              "am_geraet": true
+            }
+          ]
+        }
       ]
     },
     {

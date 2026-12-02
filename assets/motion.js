@@ -132,6 +132,122 @@ function heroFx(canvas) {
   }
 }
 
+
+/* ---------- Hero-Geschichte: Szenen, Live-Werte, Oszilloskop ---------- */
+function storyFx(el) {
+  const tabs = [...el.querySelectorAll('[data-go]')], scenes = [...el.querySelectorAll('.scene')];
+  const vals = [...el.querySelectorAll('.story-vals')], caps = [...el.querySelectorAll('.story-cap')];
+  const canvas = el.querySelector('.story-scope canvas'), legend = el.querySelector('.story-scope .legend');
+  const geraet = el.querySelector('.geraet'), playBtn = el.querySelector('[data-play]');
+  const ctx = canvas.getContext('2d');
+  const DUR = 8000, N = scenes.length;
+  let cur = 0, t0 = performance.now(), paused = reduce, hover = false, visible = true, raf = 0, last = 0, shift = 0;
+  const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const fmt = (v, d) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const LEG = {
+    schutz: [['#ffd166', 'ohne Schutz'], ['#4fc8f5', 'am Gerät']],
+    entstoerung: [['#f0a85a', 'vor dem Filter'], ['#4fc8f5', 'nach dem Filter']],
+    glaettung: [['#7fa9cb', 'gleichgerichtet'], ['#4fc8f5', 'mit Elko geglättet']],
+    wandler: [['#7fa9cb', 'Schaltpulse'], ['#f0a85a', 'Drosselstrom'], ['#4fc8f5', 'Ausgangsspannung']]
+  };
+
+  function show(i) {
+    cur = (i + N) % N; t0 = performance.now(); el.dataset.scene = cur;
+    [scenes, vals, caps].forEach(list => list.forEach((n, k) => n.classList.toggle('on', k === cur)));
+    tabs.forEach((b, k) => { b.setAttribute('aria-selected', k === cur); b.style.setProperty('--p', k < cur ? 1 : 0); });
+    const typ = caps[cur]?.dataset.typ;
+    legend.innerHTML = (LEG[typ] || []).map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+    frame(performance.now(), true);
+  }
+
+  function size() {
+    const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    if (!w) return;
+    canvas.width = Math.round(w * d); canvas.height = Math.round(h * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  function trace(color, fn, w = 1.8, dash) {
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.setLineDash(dash || []);
+    for (let x = 0; x <= W - 2; x += 1.5) { const y = fn(x / W); x ? ctx.lineTo(x, H / 2 - y * (H / 2 - 6)) : ctx.moveTo(x, H / 2 - y * (H / 2 - 6)); }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  function scope(typ, p) {
+    const W = canvas.clientWidth, H = canvas.clientHeight; if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(127,169,203,.16)'; ctx.lineWidth = 1;
+    for (let i = 1; i < 8; i++) { ctx.beginPath(); ctx.moveTo(i * W / 8, 0); ctx.lineTo(i * W / 8, H); ctx.stroke(); }
+    for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, i * H / 4); ctx.lineTo(W, i * H / 4); ctx.stroke(); }
+    const ph = shift, TAU = Math.PI * 2;
+    ctx.shadowColor = '#4fc8f5';
+    if (typ === 'schutz') {
+      const sine = (u) => 0.32 * Math.sin(TAU * (u * 3 + ph));
+      const spike = (u, h) => { const c = ((u * 3 + ph) % 1 + 1) % 1, d = c - 0.62; return d > 0 && d < 0.09 ? h * Math.sin(Math.PI * d / 0.09) : 0; };
+      trace('rgba(255,209,102,.75)', u => Math.min(1.05, sine(u) + spike(u, 1.6)), 1.4, [4, 4]);
+      const clamp = 0.32 * 710 / 325 * p + 1.6 * (1 - p);
+      ctx.shadowBlur = 6; trace('#4fc8f5', u => sine(u) + Math.min(spike(u, 1.6), Math.max(0, clamp - 0.32))); ctx.shadowBlur = 0;
+    } else if (typ === 'entstoerung') {
+      const sine = (u) => 0.6 * Math.sin(TAU * (u * 2 + ph));
+      const n = (u) => 0.16 * (Math.sin(u * 410 + ph * 90) * Math.sin(u * 137 - ph * 40) + 0.5 * Math.sin(u * 900 + ph * 300));
+      trace('rgba(240,168,90,.7)', u => sine(u) + n(u), 1.2);
+      ctx.shadowBlur = 6; trace('#4fc8f5', u => sine(u) + n(u) * (1 - p) * 0.95); ctx.shadowBlur = 0;
+    } else if (typ === 'glaettung') {
+      const tau = 0.01 + p * p * 1.6;
+      trace('rgba(127,169,203,.7)', u => -0.75 + 1.5 * Math.abs(Math.sin(TAU * (u * 2 + ph))), 1.2, [3, 3]);
+      // Kondensator lädt sich am Scheitel auf und entlädt sich langsam (RC)
+      let v = 0; const pts = [];
+      for (let k = 0, steps = 400; k <= steps; k++) { const u = k / steps, rect = Math.abs(Math.sin(TAU * (u * 2 + ph)));
+        v = rect > v ? rect : v * Math.exp(-(1 / steps) / tau); pts.push(v); }
+      ctx.shadowBlur = 6; trace('#4fc8f5', u => -0.75 + 1.5 * pts[Math.round(u * 400)] * (0.25 + 0.75 * Math.min(1, p * 1.6 + 0.2))); ctx.shadowBlur = 0;
+    } else if (typ === 'wandler') {
+      const f = 9, duty = 0.3;
+      trace('rgba(127,169,203,.75)', u => { const c = ((u * f + ph * 6) % 1 + 1) % 1; return c < duty ? -0.25 : -0.85; }, 1.2);
+      trace('#f0a85a', u => { const c = ((u * f + ph * 6) % 1 + 1) % 1; const tri = c < duty ? c / duty : 1 - (c - duty) / (1 - duty); return (-0.2 + 0.4 * tri) * p - 0.1; }, 1.4);
+      ctx.shadowBlur = 6; trace('#4fc8f5', u => 0.75 * p + 0.03 * Math.sin(TAU * (u * f + ph * 6)) * (1 - p) - 0.05); ctx.shadowBlur = 0;
+    }
+  }
+
+  function frame(now, force) {
+    const k = reduce ? 1 : Math.min(1, (now - t0) / (DUR * 0.7)), p = ease(k);
+    vals[cur]?.querySelectorAll('[data-von]').forEach(n => {
+      const v = +n.dataset.von + (+n.dataset.bis - +n.dataset.von) * p, d = +n.dataset.dez || 0;
+      n.textContent = fmt(v, d);
+      if (n.hasAttribute('data-geraet') && geraet) geraet.textContent = fmt(v, d) + ' ' + (n.parentElement.querySelector('em')?.textContent || '');
+    });
+    const fill = scenes[cur]?.querySelector('.cap-fill'); if (fill) fill.style.transform = `scaleY(${p.toFixed(3)})`;
+    tabs[cur]?.style.setProperty('--p', reduce ? 1 : Math.min(1, (now - t0) / DUR).toFixed(3));
+    scope(caps[cur]?.dataset.typ, p);
+  }
+
+  function loop(now) {
+    if (!el.isConnected) return;
+    const dt = last ? now - last : 0; last = now;
+    if (paused || hover) t0 += dt;                         // Zeit anhalten
+    else shift += dt / 1000 * 0.25;
+    if (!paused && !hover && now - t0 >= DUR) show(cur + 1);
+    frame(now);
+    raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+  }
+  const run = () => { if (!raf && visible && !document.hidden && !reduce) { last = 0; raf = requestAnimationFrame(loop); } };
+
+  tabs.forEach(b => b.addEventListener('click', () => show(+b.dataset.go)));
+  el.querySelector('[data-prev]').addEventListener('click', () => show(cur - 1));
+  el.querySelector('[data-next]').addEventListener('click', () => show(cur + 1));
+  playBtn.addEventListener('click', () => { paused = !paused; playBtn.textContent = paused ? '▶' : '❚❚'; playBtn.setAttribute('aria-label', paused ? 'Abspielen' : 'Pause'); });
+  el.querySelector('.story-tabs').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(cur + (e.key === 'ArrowRight' ? 1 : -1)); tabs[cur].focus(); }
+  });
+  el.querySelector('.story-stage').addEventListener('pointerenter', () => hover = true);
+  el.querySelector('.story-stage').addEventListener('pointerleave', () => hover = false);
+  if (reduce) { playBtn.textContent = '▶'; playBtn.disabled = true; }
+  new ResizeObserver(() => { size(); frame(performance.now(), true); }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(el);
+  document.addEventListener('visibilitychange', run);
+  size(); show(0); run();
+}
+
 /* ---------- Zähler: 49.800+ zählt beim Erscheinen hoch ---------- */
 function countUp(el) {
   const m = el.textContent.trim().match(/^([\d.]+)(.*)$/);
@@ -151,6 +267,7 @@ function countUp(el) {
 /* ---------- nach jedem Seitenaufbau ---------- */
 window.beckmannMotion = function (root) {
   root.querySelectorAll('canvas.hero-fx').forEach(heroFx);
+  root.querySelectorAll('[data-story]').forEach(storyFx);
   if (!('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((list) => list.forEach(e => {
     if (!e.isIntersecting) return;
