@@ -166,3 +166,41 @@ window.beckmannMotion = function (root) {
   }
 };
 })();
+
+/* ---------- Favicon: kurzer Stromimpuls über das Logo-Zeichen ----------
+   Läuft beim Laden und wenn man in den Tab zurückkehrt. Funktioniert in Chrome, Edge und Firefox;
+   Safari zeigt das Symbol ohne Bewegung. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const link = document.querySelector('link[rel=icon][type="image/svg+xml"]');
+  if (!link) return;
+  const still = link.href, N = 64;
+  let full, mark, busy = false;
+  const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  fetch(still).then(r => r.text()).then(async (svg) => {
+    full = await loadImg('data:image/svg+xml,' + encodeURIComponent(svg));
+    mark = await loadImg('data:image/svg+xml,' + encodeURIComponent(svg.replace(/<rect[^>]*\/>/, '')));
+    play();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+  }).catch(() => {});
+  function play() {
+    if (busy || !full) return; busy = true;
+    const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
+    const o = document.createElement('canvas'); o.width = o.height = N; const y = o.getContext('2d');
+    const D = 1600, t0 = performance.now();
+    const frame = (now) => {
+      const k = Math.min(1, (now - t0) / D), pos = -0.4 + 1.8 * k;
+      x.clearRect(0, 0, N, N); x.drawImage(full, 0, 0, N, N);
+      y.globalCompositeOperation = 'source-over'; y.clearRect(0, 0, N, N); y.drawImage(mark, 0, 0, N, N);
+      y.globalCompositeOperation = 'source-atop';
+      const g = y.createLinearGradient(N * (pos - .3), N, N * (pos + .3), 0);
+      g.addColorStop(0, 'rgba(94,193,236,0)'); g.addColorStop(.5, 'rgba(190,240,255,1)'); g.addColorStop(1, 'rgba(94,193,236,0)');
+      y.fillStyle = g; y.fillRect(0, 0, N, N);
+      x.drawImage(o, 0, 0);
+      link.href = c.toDataURL('image/png');
+      if (k < 1) setTimeout(() => requestAnimationFrame(frame), 50);
+      else { link.href = still; busy = false; }
+    };
+    requestAnimationFrame(frame);
+  }
+})();

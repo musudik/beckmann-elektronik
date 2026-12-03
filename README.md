@@ -70,6 +70,11 @@ Reihenfolge in `content/seiten/start.json`: Kopfbereich mit Animation und Artike
 - **Ansprechpartner:** Name, Funktion, Foto, Telefon und E-Mail direkt im Abschnitt `ansprechpartner`.
 - **Karriere-Button:** In `content/site.json` hat der Menüpunkt `"hervorgehoben": true` und erscheint deshalb orange.
 
+## Logo und Browser-Symbol (Favicon)
+
+- `assets/favicon.svg` ist das Browser-Symbol (Logo-Zeichen auf Dunkelblau), `assets/icon-32.png` die Ersatzgröße für ältere Browser, `assets/icon-180.png` das Symbol für iPhone/iPad.
+- Beim Laden und beim Zurückkehren in den Tab läuft ein kurzer Lichtimpuls über das Symbol (Chrome, Edge, Firefox; Safari zeigt es ohne Bewegung). Das Logo oben links bekommt alle paar Sekunden einen Lichtreflex. Beides ist aus, wenn „Bewegung reduzieren“ eingestellt ist.
+
 ## Deutsch und Englisch
 
 Der Schalter DE | EN oben rechts wechselt zwischen `#/…` und `#/en/…`. Englische Texte stehen in `content/en/site.json` (Menü, Fußzeile, Newsletter) und `content/en/seiten/start.json` (Startseite). Seiten ohne englische Datei werden auf Deutsch angezeigt. Für eine weitere englische Seite: deutsche Datei nach `content/en/seiten/` kopieren, übersetzen und in `content/en/site.json` unter `seiten` den Pfad bei `datei` anpassen.
