@@ -135,10 +135,10 @@ function heroFx(canvas) {
 
 /* ---------- Zähler: 49.800+ zählt beim Erscheinen hoch ---------- */
 function countUp(el) {
-  const m = el.textContent.trim().match(/^([\d.]+)(.*)$/);
+  const m = el.textContent.trim().match(/^(\d{1,3}(?:[.,]\d{3})+|\d+)(.*)$/);
   if (!m || reduce) return;
-  const target = parseInt(m[1].replace(/\./g, ''), 10), rest = m[2], grouped = m[1].includes('.');
-  const fmt = (v) => grouped ? v.toLocaleString('de-DE') : String(v);
+  const target = parseInt(m[1].replace(/[.,]/g, ''), 10), rest = m[2], sep = (m[1].match(/[.,]/) || [''])[0];
+  const fmt = (v) => sep ? v.toLocaleString(sep === ',' ? 'en-US' : 'de-DE') : String(v);
   const t0 = performance.now(), D = 1600;
   el.textContent = fmt(0) + rest;
   const step = (now) => {

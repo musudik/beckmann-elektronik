@@ -11,24 +11,186 @@
       "ueberschrift": "Repräsentant",
       "text": "Kontaktieren Sie uns für weitere Informationen. Jeder Hersteller bietet qualitativ hochwertige Produkte an. Es kommt auf Ihren Bedarf an. Lassen Sie uns gemeinsam mit Ihnen die perfekte Lösung mit der Beckmann spezifischen Service-DNA definieren.",
       "eintraege": [
-        { "name": "Frolyt", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/froly-logo.png", "schwerpunkt": "Spezialist für Aluminium-Elektrolyt-Kondensatoren", "punkte": ["Einzigartige Bauweisen: Stärken im SMD- und Radial-Bereich bei Alu-Elko´s", "Kurze Lieferzeiten, kundenspezifische Ausführungen (auch durch eigenen Maschinenbau)", "Hohe Qualität"], "industrie": "Alle", "applikation": "Bahntechnik, AdBlue Pumpen, Getriebesteuerungen" },
-        { "name": "GCI", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/gci-logo.png", "schwerpunkt": "Spezialist für induktive Bauelemente & Transformatoren", "punkte": ["Kundenspezifische Ausführungen", "Hohe Umsetzungskompetenz von Kundenanforderungen"], "industrie": "Industrie", "applikation": "Teichpumpen, Ladestationen für E-Autos, Stromversorgung für Automobilfertigung" },
-        { "name": "Holy Stone", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/holy-stone-logo.png", "schwerpunkt": "Spezialist für Keramikkondensatoren", "punkte": ["Größere Bauformen, hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elko’s) für Industrie-Segmente und High-CV-Produkte", "Automotive-zertifizierte Keramikkondensatoren", "Entstörkondensatoren"], "industrie": "Industrie, Automotive", "applikation": "Alle, Innerhalb & außerhalb von Automobilen, Haustechnik" },
-        { "name": "Johanson Dielectrics", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/pasted-image-0-removebg-preview.png", "schwerpunkt": "Spezialist für Keramikkondensatoren", "punkte": ["Größere Bauformen, hohe Spannungen und hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elko’s) für Industrie-Segmente", "High CV"], "industrie": "Industrie, Haustechnik", "applikation": "EMI-Filterung" },
-        { "name": "Johanson Technology", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/johanson-technology-logo.png", "schwerpunkt": "Keramikkondensatoren und Keramik-Bauteile für Hochfrequenz-Anwendungen", "punkte": ["Hochfrequenz-Bauteile"], "industrie": "Industrie, Haushalt, Multimedia (smarte Geräte)", "applikation": "Drahtlose Kommunikation (WLAN, Bluetooth, Mobilfunk, ISM-Bänder), Industrie 4.0 / Smarte Industrie / Heimanwendungen" },
-        { "name": "TDK", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/tdk-rgb-300-clear-zone-3500-x-1076-300-dpi.png", "schwerpunkt": "Spezialist für passive elektronische Bauelemente", "punkte": ["umfassende Palette an passiven Bauteilen", "innerhalb der Produktgruppe das komplette Spektrum", "einer der Marktführer innerhalb seiner Produktgruppen", "Vielfältige Auswahl"], "industrie": "Alle", "applikation": "Alle" },
-        { "name": "Microtech", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/logo-microtech.png", "schwerpunkt": "Präzisionswiderstände", "punkte": ["Sehr kleine Temperaturschwankungen & Fertigungstoleranzen", "Gematchte Widerstände", "Made in Germany"], "industrie": "Messtechnik, Medizintechnik", "applikation": "Sensorik, Messgeräte, Röntgengeräte / Computertomographen / Magnetresonanztomographen" },
-        { "name": "NIC Components", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/nic-logo-blue-png.png", "schwerpunkt": "Breites Produktspektrum im passiv-Bereich", "punkte": ["Technisch sehr stark bei Aluminium-Elektrolyt-Kondensatoren & Induktivitäten"], "industrie": "Industrie, Automatisierungstechnik, Automotive", "applikation": "Alle" },
-        { "name": "Joyin", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/joyin.png", "schwerpunkt": "Varistoren", "punkte": ["Gute Alternative zu anderen namenhaften Herstellern", "Whitelabel-Produzent für namhafte Marken"], "industrie": "Industrie, Haustechnik, Multimedia", "applikation": "jegliche Netzversorgung" },
-        { "name": "Nippon Chemi-Con", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2023/04/CHEMI-CON_logo_Blue_Background-Transparent_640px.png", "schwerpunkt": "Einer der Weltmarktführer für Aluminium-Elektrolyt-Kondensatoren", "punkte": ["Technisch führend, Technologietreiber (speziell bei Polymer & Hybrid-Polymer-Kondensatoren), setzen Marktstandards", "Hochwertige, langlebige Produkte", "Sämtliche Bauformen (Radial, SMD, Snap-Ins, Schraub-Elkos)"], "industrie": "Industrie mit hohen Anforderungen an Zuverlässigkeit, Belastbarkeit, Lebensdauer / Automotive, Erneuerbare Energien / weiße Ware", "applikation": "Alle" },
-        { "name": "Samwha", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/05/SAMWHA_4col_S-1.png", "schwerpunkt": "Keramik- und Aluminium-Elektrolyt-Kondensatoren", "punkte": ["Sehr gutes Preis/Leistungs-Verhältnis"], "industrie": "Industrie", "applikation": "Alle" },
-        { "name": "EXXELIA (ehemals Sic Safco)", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/logo-exxelia-e.png", "schwerpunkt": "Aluminium-Elektrolyt-Kondensatoren", "punkte": ["Hohe Belastbarkeiten (Temperatur, Spannung, Strom)"], "industrie": "Industrie, Luft- & Raumfahrt, Verteidigungstechnik (defensiv)", "applikation": "Maschinenbau, Antriebstechnik (Elektromotoren)" },
-        { "name": "Sungho Electronics Corporation", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2026/11/Sungho-logo-1024x312.png", "schwerpunkt": "", "punkte": ["DC-Link-Kondensatoren", "Funk-Entstörkondensatoren (EMI) in den Entstörklassen X1, X2, Y1 und Y2", "Leistungskondensatoren", "General-Purpose-Kondensatoren in MKT- und MKP-Ausführung"], "industrie": "Elektromobilität, erneuerbare Energien, Leistungselektronik", "applikation": "Antriebstechnik (Elektromotoren), EMI-Filterung, jegliche Spannungs-/Stromversorgung, Maschinenbau" },
-        { "name": "Thinking", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/tks-logo-300-dpi.png", "schwerpunkt": "Hidden Champion & Weltmarktführer im Bereich Schaltungsschutz, Schutzbauelemente & Temperatursensoren", "punkte": ["UL (Underwriter’s Laboratories) Zertifiziert", "Schnelle Umsetzung kundenspezifischer Projekte", "Gängige Technologien für unterschiedliche Schutzanwendungen"], "industrie": "Industrie", "applikation": "Alle" },
-        { "name": "WIMA", "logo": "https://beckmann-elektronik.de/wp-content/uploads/2021/03/wima-logo-1.png", "schwerpunkt": "Qualitätshersteller von Folienkondensatoren", "punkte": ["Breites Produktspektrum", "SMD-Kondensatoren, kleine Bauformen, auch für Leistungselektronik", "Made in Germany"], "industrie": "Alle", "applikation": "DC-Link (Zwischenkreise), Frequenzumrichter" }
+        {
+          "name": "Frolyt",
+          "logo": "assets/hersteller/frolyt.png",
+          "schwerpunkt": "Spezialist für Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Einzigartige Bauweisen: Stärken im SMD- und Radial-Bereich bei Alu-Elko´s",
+            "Kurze Lieferzeiten, kundenspezifische Ausführungen (auch durch eigenen Maschinenbau)",
+            "Hohe Qualität"
+          ],
+          "industrie": "Alle",
+          "applikation": "Bahntechnik, AdBlue Pumpen, Getriebesteuerungen"
+        },
+        {
+          "name": "GCI",
+          "logo": "assets/hersteller/gci.png",
+          "schwerpunkt": "Spezialist für induktive Bauelemente & Transformatoren",
+          "punkte": [
+            "Kundenspezifische Ausführungen",
+            "Hohe Umsetzungskompetenz von Kundenanforderungen"
+          ],
+          "industrie": "Industrie",
+          "applikation": "Teichpumpen, Ladestationen für E-Autos, Stromversorgung für Automobilfertigung"
+        },
+        {
+          "name": "Holy Stone",
+          "logo": "assets/hersteller/holystone.png",
+          "schwerpunkt": "Spezialist für Keramikkondensatoren",
+          "punkte": [
+            "Größere Bauformen, hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elko’s) für Industrie-Segmente und High-CV-Produkte",
+            "Automotive-zertifizierte Keramikkondensatoren",
+            "Entstörkondensatoren"
+          ],
+          "industrie": "Industrie, Automotive",
+          "applikation": "Alle, Innerhalb & außerhalb von Automobilen, Haustechnik"
+        },
+        {
+          "name": "Johanson Dielectrics",
+          "logo": "assets/hersteller/johanson-dielectrics.png",
+          "schwerpunkt": "Spezialist für Keramikkondensatoren",
+          "punkte": [
+            "Größere Bauformen, hohe Spannungen und hohe Kapazitäten (als Alternativen zu niederkapazitiven Alu-Elko’s) für Industrie-Segmente",
+            "High CV"
+          ],
+          "industrie": "Industrie, Haustechnik",
+          "applikation": "EMI-Filterung"
+        },
+        {
+          "name": "Johanson Technology",
+          "logo": "assets/hersteller/johanson-technology.png",
+          "schwerpunkt": "Keramikkondensatoren und Keramik-Bauteile für Hochfrequenz-Anwendungen",
+          "punkte": [
+            "Hochfrequenz-Bauteile"
+          ],
+          "industrie": "Industrie, Haushalt, Multimedia (smarte Geräte)",
+          "applikation": "Drahtlose Kommunikation (WLAN, Bluetooth, Mobilfunk, ISM-Bänder), Industrie 4.0 / Smarte Industrie / Heimanwendungen"
+        },
+        {
+          "name": "TDK",
+          "logo": "assets/hersteller/tdk.png",
+          "schwerpunkt": "Spezialist für passive elektronische Bauelemente",
+          "punkte": [
+            "umfassende Palette an passiven Bauteilen",
+            "innerhalb der Produktgruppe das komplette Spektrum",
+            "einer der Marktführer innerhalb seiner Produktgruppen",
+            "Vielfältige Auswahl"
+          ],
+          "industrie": "Alle",
+          "applikation": "Alle"
+        },
+        {
+          "name": "Microtech",
+          "logo": "assets/hersteller/microtech.png",
+          "schwerpunkt": "Präzisionswiderstände",
+          "punkte": [
+            "Sehr kleine Temperaturschwankungen & Fertigungstoleranzen",
+            "Gematchte Widerstände",
+            "Made in Germany"
+          ],
+          "industrie": "Messtechnik, Medizintechnik",
+          "applikation": "Sensorik, Messgeräte, Röntgengeräte / Computertomographen / Magnetresonanztomographen"
+        },
+        {
+          "name": "NIC Components",
+          "logo": "assets/hersteller/nic-components.png",
+          "schwerpunkt": "Breites Produktspektrum im passiv-Bereich",
+          "punkte": [
+            "Technisch sehr stark bei Aluminium-Elektrolyt-Kondensatoren & Induktivitäten"
+          ],
+          "industrie": "Industrie, Automatisierungstechnik, Automotive",
+          "applikation": "Alle"
+        },
+        {
+          "name": "Joyin",
+          "logo": "assets/hersteller/joyin.png",
+          "schwerpunkt": "Varistoren",
+          "punkte": [
+            "Gute Alternative zu anderen namenhaften Herstellern",
+            "Whitelabel-Produzent für namhafte Marken"
+          ],
+          "industrie": "Industrie, Haustechnik, Multimedia",
+          "applikation": "jegliche Netzversorgung"
+        },
+        {
+          "name": "Nippon Chemi-Con",
+          "logo": "assets/hersteller/nippon-chemi-con.png",
+          "schwerpunkt": "Einer der Weltmarktführer für Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Technisch führend, Technologietreiber (speziell bei Polymer & Hybrid-Polymer-Kondensatoren), setzen Marktstandards",
+            "Hochwertige, langlebige Produkte",
+            "Sämtliche Bauformen (Radial, SMD, Snap-Ins, Schraub-Elkos)"
+          ],
+          "industrie": "Industrie mit hohen Anforderungen an Zuverlässigkeit, Belastbarkeit, Lebensdauer / Automotive, Erneuerbare Energien / weiße Ware",
+          "applikation": "Alle"
+        },
+        {
+          "name": "Samwha",
+          "logo": "assets/hersteller/samwha.png",
+          "schwerpunkt": "Keramik- und Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Sehr gutes Preis/Leistungs-Verhältnis"
+          ],
+          "industrie": "Industrie",
+          "applikation": "Alle"
+        },
+        {
+          "name": "EXXELIA (ehemals Sic Safco)",
+          "logo": "assets/hersteller/exxelia.png",
+          "schwerpunkt": "Aluminium-Elektrolyt-Kondensatoren",
+          "punkte": [
+            "Hohe Belastbarkeiten (Temperatur, Spannung, Strom)"
+          ],
+          "industrie": "Industrie, Luft- & Raumfahrt, Verteidigungstechnik (defensiv)",
+          "applikation": "Maschinenbau, Antriebstechnik (Elektromotoren)"
+        },
+        {
+          "name": "Sungho Electronics Corporation",
+          "logo": "assets/hersteller/sungho.png",
+          "schwerpunkt": "",
+          "punkte": [
+            "DC-Link-Kondensatoren",
+            "Funk-Entstörkondensatoren (EMI) in den Entstörklassen X1, X2, Y1 und Y2",
+            "Leistungskondensatoren",
+            "General-Purpose-Kondensatoren in MKT- und MKP-Ausführung"
+          ],
+          "industrie": "Elektromobilität, erneuerbare Energien, Leistungselektronik",
+          "applikation": "Antriebstechnik (Elektromotoren), EMI-Filterung, jegliche Spannungs-/Stromversorgung, Maschinenbau"
+        },
+        {
+          "name": "Thinking",
+          "logo": "assets/hersteller/tks.png",
+          "schwerpunkt": "Hidden Champion & Weltmarktführer im Bereich Schaltungsschutz, Schutzbauelemente & Temperatursensoren",
+          "punkte": [
+            "UL (Underwriter’s Laboratories) Zertifiziert",
+            "Schnelle Umsetzung kundenspezifischer Projekte",
+            "Gängige Technologien für unterschiedliche Schutzanwendungen"
+          ],
+          "industrie": "Industrie",
+          "applikation": "Alle"
+        },
+        {
+          "name": "WIMA",
+          "logo": "assets/hersteller/wima.png",
+          "schwerpunkt": "Qualitätshersteller von Folienkondensatoren",
+          "punkte": [
+            "Breites Produktspektrum",
+            "SMD-Kondensatoren, kleine Bauformen, auch für Leistungselektronik",
+            "Made in Germany"
+          ],
+          "industrie": "Alle",
+          "applikation": "DC-Link (Zwischenkreise), Frequenzumrichter"
+        }
       ],
-      "button": { "label": "Kontakt", "link": "#/kontakt" }
+      "button": {
+        "label": "Kontakt",
+        "link": "#/kontakt"
+      }
     },
-    { "typ": "baustein", "name": "meilensteine" }
+    {
+      "typ": "baustein",
+      "name": "meilensteine"
+    }
   ]
 }

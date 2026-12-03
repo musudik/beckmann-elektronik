@@ -1,0 +1,28 @@
+# Arbeitsmaterial (Entwürfe, OneDrive-Export, ZIP, Vorschaubilder) – gehört nicht auf die Website
+requirement/
+
+# Große Dateien und Archive
+*.zip
+*.7z
+*.mp4
+*.mov
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+
+# Python (tools/katalog_export.py)
+__pycache__/
+*.pyc
+
+# Lokale Einstellungen und Zugangsdaten
+.env
+.env.*
+node_modules/

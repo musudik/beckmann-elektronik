@@ -5,7 +5,13 @@
       "typ": "hero",
       "ueberschrift": "Zuhören. Nachdenken. Mitdenken.",
       "unterzeile": "Spezialist für passive Bauelemente",
-      "text": "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
+      "text": "Hinter jedem Bauteil stehen bei uns Menschen, die Ihre Anwendung verstehen wollen. Unser wichtigstes Gut ist Vertrauen.",
+      "suche": {
+        "label": "Artikelnummer suchen",
+        "platzhalter": "z. B. B32922C3104M",
+        "button": "Suchen",
+        "ziel": "#/produkte"
+      },
       "buttons": [
         {
           "label": "Produkte ansehen",
@@ -235,32 +241,74 @@
       "leistung_label": "Leistung unterwegs"
     },
     {
-      "typ": "teaser",
-      "eintraege": [
+      "typ": "logoband",
+      "kicker": "Unsere Franchise-Partner",
+      "link": {
+        "label": "Alle Hersteller",
+        "link": "#/hersteller"
+      },
+      "pause": "Pause",
+      "weiter": "Weiter",
+      "_hinweis": "Die Logos kommen automatisch aus content/seiten/hersteller.json (Feld logo)."
+    },
+    {
+      "typ": "mehrwert",
+      "kicker": "Ihr Mehrwert",
+      "ueberschrift": "Mehr als Bauteile liefern",
+      "karten": [
         {
-          "titel": "Produkte",
-          "text": "Passive Elektronik in einem aktiven Zeitalter; die Brücke zwischen der Zukunft und heute.",
-          "link": "#/produkte"
+          "illustration": "markt",
+          "titel": "Markteinblicke",
+          "punkte": [
+            "Schnelldreher erkennen",
+            "Risikoarme Produktalternativen",
+            "Neue Technologien früh im Blick"
+          ],
+          "link": {
+            "label": "Zu den Produkten",
+            "link": "#/produkte"
+          }
         },
         {
-          "titel": "Lösungen",
-          "text": "Ein hochgradig anpassungsfähiges Logistik- und Vertriebszentrum, das sich an jeden Bedarf anpasst, sowie entsprechende Schulungen, um alle auf den neuesten Stand zu bringen.",
-          "link": "#/loesungen"
+          "illustration": "engineering",
+          "titel": "Engineering-Expertise",
+          "punkte": [
+            "Beratung passend zu Ihrem Bedarf",
+            "Entwicklung neuer Lösungen",
+            "Muster und Lebensdauerberechnung",
+            "Proaktive Prüfung kostengünstiger Alternativen"
+          ],
+          "link": {
+            "label": "Zu den Lösungen",
+            "link": "#/loesungen"
+          }
         },
         {
-          "titel": "Über uns",
-          "text": "Bei Beckmann Elektronik steht der Mensch im Vordergrund. So können wir uns auf die Bedürfnisse der Industrie einstellen, bevor sie entstehen.",
-          "link": "#/ueber-uns"
+          "illustration": "logistik",
+          "titel": "Reibungslose Versorgung",
+          "punkte": [
+            "Direkt vom Hersteller",
+            "100 % Rückverfolgbarkeit pro Verpackungseinheit",
+            "Erstklassiges PCN-Management",
+            "Kundenspezifische Barcodes"
+          ],
+          "link": {
+            "label": "Zur Logistik",
+            "link": "#/loesungen"
+          }
         },
         {
-          "titel": "Hersteller",
-          "text": "Gemeinsam gestalten wir die Zukunft der Industrie, während sie geschieht.",
-          "link": "#/hersteller"
-        },
-        {
-          "titel": "Kontakt",
-          "text": "Kontaktieren Sie das Beckmann Elektronik Team noch heute.",
-          "link": "#/kontakt"
+          "illustration": "hersteller",
+          "titel": "Führende Hersteller",
+          "punkte": [
+            "Langjährige, vertrauensvolle Partnerschaften",
+            "Tiefes Produktwissen",
+            "Individuelle Designs auch für scheinbar unmögliche Anforderungen"
+          ],
+          "link": {
+            "label": "Zu den Herstellern",
+            "link": "#/hersteller"
+          }
         }
       ]
     },
@@ -268,7 +316,7 @@
       "typ": "kategorien",
       "kicker": "Produktportfolio",
       "ueberschrift": "Elektronische Bauteile – Ihr Spezialist für passive elektronische Komponenten",
-      "einleitung": "Wir versorgen unsere Lieferanten aktiv mit Vertrauen. Verbindungen und Beziehungen sind ein fortlaufender Prozess. Wir investieren viel Zeit in den Aufbau von Vertrauen und Wissen zum Nutzen unserer Kunden",
+      "einleitung": "Wir versorgen unsere Lieferanten aktiv mit Vertrauen und investieren viel Zeit in den Aufbau von Wissen zum Nutzen unserer Kunden.",
       "absaetze": [
         "Zu unseren Geschäftspartnern zählen einige der weltweit führenden Unternehmen in der Entwicklung und Herstellung von passiven elektronischen Bauelementen. Wir betrachten es als ein Privileg, ihr langfristiger Geschäftspartner zu sein und mit dem Vertrieb ihrer Produkte betraut zu werden.",
         "Während unsere Spezialität passive Komponenten sind, ist unser wichtigstes Gut Vertrauen.",
@@ -278,6 +326,7 @@
       "gruppen": [
         {
           "titel": "Kondensatoren",
+          "bild": "assets/bilder/bauteile-elko.jpg",
           "eintraege": [
             "Aluminium-Elektrolyt-Kondensatoren",
             "Keramik-Kondensatoren",
@@ -293,7 +342,8 @@
           ]
         },
         {
-          "titel": "Induktive Bauteile & Ferrite",
+          "titel": "Induktive Bauelemente & Ferrite",
+          "bild": "assets/bilder/bauteile-induktiv.jpg",
           "eintraege": [
             "Stromkompensierte Drosseln",
             "Datenleitungsdrosseln",
@@ -306,7 +356,8 @@
           ]
         },
         {
-          "titel": "Schutzbauteile & Sensoren",
+          "titel": "Schutzbauelemente & Sensoren",
+          "bild": "assets/bilder/bauteile-schutz.jpg",
           "eintraege": [
             "NTC-Thermistoren",
             "PTC-Thermistoren",
@@ -320,50 +371,96 @@
       "button": {
         "label": "Produkte ansehen",
         "link": "#/produkte"
+      },
+      "mehr_label": "Mehr über unsere Partnerschaften"
+    },
+    {
+      "typ": "kompetenzen",
+      "bild": "assets/bilder/ueber-uns.jpg",
+      "bild_alt": "Michael Beckmann, Geschäftsführer",
+      "box": {
+        "titel": "Über uns",
+        "text": "Wir verschieben die Grenzen: Beckmann Distribution bietet eine nahtlose Komponentenversorgung.",
+        "link": "#/ueber-uns"
+      },
+      "kicker": "Unsere Kompetenzen",
+      "ueberschrift": "Was wir erreicht haben",
+      "text": "Organisches Wachstum ist für uns der Schlüssel – wir lassen uns niemals von Quantität täuschen. Ingenieurs-Erfahrung kombiniert mit der Leistung eines Spezialisten für die Distribution passiver Bauteile ist unser Fundament.",
+      "zahlen": [
+        {
+          "wert": "600+",
+          "label": "Jahre kombinierte Erfahrung mit passiven Komponenten"
+        },
+        {
+          "wert": "30+",
+          "label": "Mitarbeitende zu Ihren Diensten"
+        }
+      ],
+      "button": {
+        "label": "Mehr Details",
+        "link": "#/ueber-uns"
       }
     },
     {
-      "typ": "schritte",
-      "ueberschrift": "Beckmann Elektronik",
+      "typ": "arbeitsweise",
+      "kicker": "So arbeiten wir",
+      "seitenlabel": "Beckmann Elektronik",
+      "button": {
+        "label": "Sprechen Sie mit uns",
+        "link": "#/kontakt"
+      },
       "eintraege": [
         {
+          "kurz": "Menschen zuerst",
           "titel": "Es dreht sich alles um Menschen",
           "text": "Jedes Unternehmen dreht sich um den Menschen. Wir glauben, dass der Aufbau einer gemeinsamen Vertrauens- und Wissensgrundlage dazu beiträgt, das Beste aus uns allen herauszuholen. Wir identifizieren Stärken und mögliche Wissenslücken für jeden unserer Kunden – und helfen, ihre Bedürfnisse genau zu identifizieren und zu erfüllen."
         },
         {
+          "kurz": "Lieferkette und mehr",
           "titel": "Lieferkette und mehr",
           "text": "Für viele besteht die Lieferkette lediglich aus Schritten, die erforderlich sind, bevor Ihr Produkt mit einem Kunden interagieren kann. Bei Beckmann ist es mehr. Ähnlich wie wir mit unseren Kunden interagieren, ist die ideale Lieferkette für den Kunden intuitiv und erfüllt seine Bedürfnisse, sobald sie entstehen."
         },
         {
+          "kurz": "Know-how vereinen",
           "titel": "Know-how zu Ihrem Vorteil nutzen",
           "text": "Die optimalen Lösungen erfordern die Zusammenarbeit von Experten aus allen Bereichen. Bei Beckmann hilft jeder Spezialist beim Brainstorming unserer Entscheidungen. Vom Einkauf bis zu den Ingenieuren und jedem Schritt dazwischen hilft unser vereintes Know-how, diese Lösungen zu entwickeln und dem Kunden zu präsentieren."
         },
         {
+          "kurz": "Teil Ihres Unternehmens",
           "titel": "Teil Ihres Unternehmens sein",
           "text": "Indem wir Gedanken und Lösungen präsentieren und gemeinsam mit unserem Kunden denken, finalisieren wir die Entscheidung und gehen mit dem tiefen Verständnis ein, dass wir bei Beckmann ein integrativer Teil unserer Kundenlieferkette und damit des Markterfolgs sind."
         },
         {
+          "kurz": "Kontinuierlich für Sie",
           "titel": "Kontinuierlich im Dienste unserer Kunden",
           "text": "Unser Service bei Beckmann ist ein nie endender Prozess. Unsere engen Beziehungen zu unseren Kunden und unser fundiertes Wissen über deren Projekt helfen uns, uns an neue Variablen anzupassen, wenn sie auftauchen. Wir engagieren uns proaktiv und werden mit unseren Kunden in Kontakt treten und mit ihnen zusammenarbeiten, um die beste Reaktion auf jede Situation zu ermitteln."
         },
         {
+          "kurz": "Wert bei jedem Schritt",
           "titel": "Wert bei jedem Schritt",
           "text": "Wir bemühen uns, jeder Interaktion, die wir mit unseren Kunden haben, einen Mehrwert zu verleihen. Um ihr eigenes Verständnis zu erweitern, bieten wir Inhouse-Workshops für Kundeningenieure an, um sich ihrer Herausforderung zu stellen und ihnen das praktische Wissen über die verfügbaren Lösungen zu vermitteln. Unsere enge Beziehung zu Herstellern ermöglicht es uns, Lösungen selbst für die spezifischsten Anwendungen zu entwickeln. Gemeinsam können wir einzigartige, kostengünstige Lösungen finden, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind."
         }
-      ],
-      "link": {
-        "label": "Kontakt",
-        "link": "#/kontakt"
-      }
-    },
-    {
-      "typ": "baustein",
-      "name": "meilensteine"
+      ]
     },
     {
       "typ": "blog-vorschau",
       "ueberschrift": "Publikationen",
-      "anzahl": 5
+      "anzahl": 3,
+      "link_label": "Alle Artikel"
+    },
+    {
+      "typ": "ansprechpartner",
+      "kicker": "Ihr direkter Draht zu uns",
+      "name": "Christian Schönwald",
+      "funktion": "Gebietsleiter Norddeutschland",
+      "bild": "assets/bilder/christian-schoenwald.jpg",
+      "telefon": "+49 (0) 8131 3118-43",
+      "email": "christian.schoenwald@beckmann-elektronik.de",
+      "hintergrund": "assets/bilder/bauteile-folie.jpg",
+      "button": {
+        "label": "Nachricht schreiben",
+        "link": "#/kontakt"
+      }
     }
   ]
 }

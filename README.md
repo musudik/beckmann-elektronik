@@ -15,7 +15,9 @@ Wer Inhalte ändern will, ändert nur diese Dateien. Am Programmcode (`assets/`)
 | `content/jobs.json` | Stellenanzeigen |
 | `content/blog.json` | Blogbeiträge |
 | `content/katalog.json` | Artikelkatalog für die Suche (wird per Skript erzeugt, siehe unten) |
-| `assets/` | Design, Programm, Animationen (`motion.js`) und die Schriften Chakra Petch und Mulish (lokal, ohne Google-Server). Normalerweise nicht anfassen. |
+| `content/en/` | Englische Texte: `site.json` (Menü, Fußzeile) und `seiten/start.json` (Startseite) |
+| `assets/` | Design, Programm, Animationen (`motion.js`, `story.js`), Illustrationen (`illus.js`) und die Schrift Source Sans 3 (lokal, ohne Google-Server). Normalerweise nicht anfassen. |
+| `assets/bilder/`, `assets/hersteller/`, `assets/dokumente/` | Fotos, Hersteller-Logos und PDFs (Line Card, ISO-Zertifikat), aus dem OneDrive-Ordner übernommen und verkleinert |
 | `tools/katalog_export.py` | Holt den kompletten Katalog aus dem alten Shop |
 | `Vorschau starten.bat`, `tools/vorschau.ps1` | Lokale Vorschau unter Windows per Doppelklick |
 
@@ -35,7 +37,7 @@ Jede Seite ist eine Liste von Abschnitten (`abschnitte`). Jeder Abschnitt hat ei
 
 Abschnitte kann man **verschieben** (Reihenfolge in der Liste ändern), **löschen** (Block entfernen) oder **kopieren** (Block duplizieren und Text anpassen).
 
-Verfügbare Typen: `hero`, `seitenkopf`, `teaser`, `kategorien`, `schritte`, `zahlen`, `baustein`, `hersteller`, `produktwissen`, `katalog`, `bild-text`, `karten`, `text`, `fakten`, `zeitleiste`, `personen`, `kontakt-formular`, `jobs`, `blog-liste`, `blog-vorschau`, `rechtstext`.
+Verfügbare Typen: `hero`, `logoband`, `mehrwert`, `kompetenzen`, `arbeitsweise`, `ansprechpartner`, `seitenkopf`, `teaser`, `kategorien`, `schritte`, `zahlen`, `baustein`, `hersteller`, `produktwissen`, `katalog`, `bild-text`, `karten`, `text`, `fakten`, `zeitleiste`, `personen`, `kontakt-formular`, `jobs`, `blog-liste`, `blog-vorschau`, `rechtstext`.
 Am einfachsten schaut man sich einen vorhandenen Abschnitt desselben Typs an und kopiert ihn.
 
 ## Textformat in Absätzen
@@ -49,7 +51,7 @@ In allen längeren Texten gilt:
 
 ## Startseite: Animation „Der Weg des Stroms“
 
-Die Animation im Kopfbereich zoomt in fünf Schritten immer tiefer hinein: Kraftwerk → Netz mit drei Transformatoren → Haus (Zähler, Sicherungen, Lichtschalter) → Fernseher und Radio → Platine im Netzteil. (Zwei weitere Zeichnungen, `bauteile` und `bilanz`, sind in `assets/story.js` vorhanden, aber nicht eingebunden.) Die Leiste „Leistung unterwegs“ zeigt, wie viel von den 100 W aus dem Kraftwerk noch übrig ist.
+Die Animation im Kopfbereich (unverändert, eigene Schrift Chakra Petch) zoomt in fünf Schritten immer tiefer hinein: Kraftwerk → Netz mit drei Transformatoren → Haus (Zähler, Sicherungen, Lichtschalter) → Fernseher und Radio → Platine im Netzteil. (Zwei weitere Zeichnungen, `bauteile` und `bilanz`, sind in `assets/story.js` vorhanden, aber nicht eingebunden.) Die Leiste „Leistung unterwegs“ zeigt, wie viel von den 100 W aus dem Kraftwerk noch übrig ist.
 Alle Texte stehen in `content/seiten/start.json` beim Abschnitt `hero` unter `szenen`:
 
 - `titel` (Reiter), `ueberschrift`, `text`, `bauteile` (Links zum Produktbereich)
@@ -58,10 +60,24 @@ Alle Texte stehen in `content/seiten/start.json` beim Abschnitt `hero` unter `sz
 - `typ` legt die Zeichnung fest (`kraftwerk`, `umspannung`, `haus`, `geraet`, `platine`, `bauteile`, `bilanz`) und sollte nicht geändert werden. Szenen lassen sich weglassen oder umsortieren. `zoom` ist der Punkt, in den beim Weiterschalten hineingezoomt wird.
 - Die kleinen Beschriftungen in den Zeichnungen (z. B. „Zähler“) stehen in `assets/story.js`.
 
+## Startseite: Aufbau
+
+Reihenfolge in `content/seiten/start.json`: Kopfbereich mit Animation und Artikelnummer-Suche (`hero`, Feld `suche`), Hersteller-Logos (`logoband`), Ihr Mehrwert (`mehrwert`, 4 Karten), Produktportfolio (`kategorien`, aufklappbar), Was wir erreicht haben (`kompetenzen`), So arbeiten wir (`arbeitsweise`, 6 Schritte), Publikationen (`blog-vorschau`) und Ansprechpartner (`ansprechpartner`).
+
+- **Hersteller-Logos:** kommen automatisch aus `content/seiten/hersteller.json` (Feld `logo`). Neuer Hersteller = dort eintragen, Logo als PNG in `assets/hersteller/` legen.
+- **Mehrwert-Karten und Publikationen:** Das Feld `illustration` wählt die Zeichnung (`markt`, `engineering`, `logistik`, `hersteller`, `nachwuchs`, `hybrid`, `lieferkette`). Blogbeiträge ohne `illustration` zeigen ihr Foto (`bild`).
+- **Produktportfolio:** Die erste Gruppe ist aufgeklappt. `bild` zeigt ein Foto neben den Kategorien.
+- **Ansprechpartner:** Name, Funktion, Foto, Telefon und E-Mail direkt im Abschnitt `ansprechpartner`.
+- **Karriere-Button:** In `content/site.json` hat der Menüpunkt `"hervorgehoben": true` und erscheint deshalb orange.
+
+## Deutsch und Englisch
+
+Der Schalter DE | EN oben rechts wechselt zwischen `#/…` und `#/en/…`. Englische Texte stehen in `content/en/site.json` (Menü, Fußzeile, Newsletter) und `content/en/seiten/start.json` (Startseite). Seiten ohne englische Datei werden auf Deutsch angezeigt. Für eine weitere englische Seite: deutsche Datei nach `content/en/seiten/` kopieren, übersetzen und in `content/en/site.json` unter `seiten` den Pfad bei `datei` anpassen.
+
 ## Startseite: Kennzahlen und Produktkacheln
 
 - Die vier Kennzahlen unten im großen Kopfbereich stehen in `content/seiten/start.json` beim Abschnitt `hero` unter `kennzahlen` (`wert` und `label`). Zahlen zählen beim Laden automatisch hoch; Zusätze wie `+` oder ` h` bleiben stehen.
-- Die Produktkacheln kommen aus dem Abschnitt `kategorien` (Gruppen und ihre Einträge). Das Schaltzeichen jeder Kachel wird automatisch aus dem Namen gewählt (z. B. „Varistor", „Drossel", „Transformator"). Neue Einträge brauchen also nur den Namen.
+- Die Produktkacheln kommen aus dem Abschnitt `kategorien` (Gruppen und ihre Einträge, aufklappbar). Das Schaltzeichen jeder Kachel wird automatisch aus dem Namen gewählt (z. B. „Varistor", „Drossel", „Transformator"). Neue Einträge brauchen also nur den Namen.
 - Animationen schalten sich ab, wenn im Betriebssystem „Bewegung reduzieren" eingestellt ist.
 
 ## Häufige Aufgaben
@@ -116,7 +132,7 @@ Mit GitHub und Netlify geht es noch bequemer: JSON-Datei direkt auf github.com b
 ## Vor dem Start erledigen
 
 - [ ] **Datenschutzerklärung** aktualisieren: Sie nennt noch Borlabs, Matomo, Google Maps und Sendinblue. Die neue Seite nutzt YouTube-Videos (Schriften liegen lokal, kein Google Fonts mehr), den Formular-Dienst und den Newsletter-Dienst (rapidmail/emailsys).
-- [ ] **Bilder** von der alten Domain in `assets/bilder/` kopieren und die Adressen in den JSON-Dateien anpassen. Sonst fehlen sie, sobald die alte Seite abgeschaltet wird.
+- [ ] **Bilder** der Blogbeiträge und übrigen Seiten von der alten Domain in `assets/bilder/` kopieren und die Adressen in den JSON-Dateien anpassen (Startseite, Hersteller-Logos und Kontakt-Fotos sind schon lokal).
 - [ ] **Zeitleiste** auf „Über uns" füllen: Auf der alten Seite stand dort Platzhaltertext (Lorem ipsum).
 - [ ] **Erklärung zur Barrierefreiheit** prüfen.
 - [ ] **Formular-Endpoint** eintragen und Testanfrage schicken.

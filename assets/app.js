@@ -10,7 +10,15 @@ const load = (f) => cache[f] || (cache[f] = fetch(f, { cache: 'no-cache' }).then
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
   .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, '<a href="mailto:$1">$1</a>').replace(/\n/g, '<br>');
-const href = (l) => esc(l || '#/');
+/* Sprache: Adressen mit #/en/… zeigen die englischen Inhalte aus content/en/ */
+let LANG = 'de';
+const T = {
+  de: { kategorien: 'Kategorien', alle_artikel: 'Alle Artikel', menue: 'Menü', mehr_lesen: 'Mehr lesen', suchen: 'Suchen', sprache: 'Sprache', schritt_vor: 'Nächster Schritt', schritt_zurueck: 'Vorheriger Schritt' },
+  en: { kategorien: 'categories', alle_artikel: 'All articles', menue: 'Menu', mehr_lesen: 'Read more', suchen: 'Search', sprache: 'Language', schritt_vor: 'Next step', schritt_zurueck: 'Previous step' }
+};
+const t = (k) => (T[LANG] || T.de)[k];
+const link = (l) => { l = l || '#/'; return LANG === 'en' && l.startsWith('#/') && !l.startsWith('#/en') ? '#/en' + l.slice(1) : l; };
+const href = (l) => esc(link(l));
 const img = (src, alt, cls = '') => src
   ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="${cls}" data-ph="${esc(alt)}">`
   : `<div class="ph ${cls}">${esc(alt)}</div>`;
@@ -58,14 +66,17 @@ const SYM = {
   tvs: '<path d="M2 16H8M24 16H30M8 9L16 16L8 23ZM24 9L16 16L24 23ZM14 8L16 9V23L18 24"/>',
   gdt: '<circle cx="16" cy="16" r="9"/><path d="M2 16H12.5M19.5 16H30"/><circle cx="16" cy="16" r="1" fill="currentColor"/>'
 };
-const SYM_REGELN = [[/transformator|übertrager/i, 'xfmr'], [/ladespule/i, 'coil'], [/stromkompensiert|datenleitung/i, 'choke'], [/ferrit/i, 'bead'],
-  [/pfc/i, 'core'], [/drossel|spule|induktiv/i, 'ind'], [/tvs/i, 'tvs'], [/ableiter/i, 'gdt'], [/varistor/i, 'var'], [/ntc|ptc|thermistor|temperatur/i, 'ntc'],
-  [/elektrolyt|tantal|polymer|doppelschicht/i, 'capp'], [/kondensator/i, 'cap']];
-const GRUPPEN_SYM = [[/kondensator/i, 'cap'], [/indukt|ferrit/i, 'ind'], [/schutz|sensor/i, 'var']];
+const SYM_REGELN = [[/transformator|übertrager|transformer/i, 'xfmr'], [/ladespule|charging coil/i, 'coil'], [/stromkompensiert|datenleitung|common mode|data line/i, 'choke'], [/ferrit/i, 'bead'],
+  [/pfc/i, 'core'], [/drossel|spule|induktiv|inductor|choke|coil/i, 'ind'], [/tvs/i, 'tvs'], [/ableiter|arrester/i, 'gdt'], [/varistor/i, 'var'], [/ntc|ptc|thermistor|temperatur/i, 'ntc'],
+  [/elektrolyt|electrolytic|tantal|polymer|doppelschicht|double-layer/i, 'capp'], [/kondensator|capacitor/i, 'cap']];
+const GRUPPEN_SYM = [[/kondensator|capacitor/i, 'cap'], [/indukt|ferrit/i, 'ind'], [/schutz|sensor|protection/i, 'var']];
 const symbol = (name, regeln = SYM_REGELN, fallback = 'cap') => {
   const k = (regeln.find(([re]) => re.test(name)) || [0, fallback])[1];
   return `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SYM[k]}</svg>`;
 };
+
+/* Funktionen, die nach dem Einsetzen der Seite laufen (Akkordeons, Schritte) */
+const nachher = [];
 
 /* ---------- Abschnitt-Typen ---------- */
 const R = {
@@ -75,6 +86,10 @@ const R = {
       <div class="hero-copy">${a.unterzeile ? `<p class="hero-kicker"><span class="led"></span>${esc(a.unterzeile)}</p>` : ''}
       <h1>${zeilen.map((z, i) => `<span class="ln"><span style="--i:${i}">${esc(z)}</span></span>`).join('')}</h1>
       <p class="hero-text">${esc(a.text)}</p>
+      ${a.suche ? `<form class="hero-search" role="search" data-ziel="${esc(a.suche.ziel || '#/produkte')}">
+        <label for="hero-q">${esc(a.suche.label)}</label>
+        <div class="hs-row"><input id="hero-q" name="q" type="search" placeholder="${esc(a.suche.platzhalter)}" autocomplete="off">
+        <button type="submit" aria-label="${esc(a.suche.button || t('suchen'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></form>` : ''}
       <div class="btns">${(a.buttons || []).map((b, i) => btn(b, i ? 'ghost' : '')).join('')}</div></div>
       <div class="fig">${window.beckmannStory ? window.beckmannStory(a) : ''}</div></div>
       ${(a.kennzahlen || []).length ? `<div class="wrap"><ul class="hero-stats">${a.kennzahlen.map((k, i) =>
@@ -89,12 +104,75 @@ const R = {
       `<a class="card" href="${href(e.link)}"><h3>${esc(e.titel)}</h3><p class="muted">${esc(e.text)}</p><span class="arrow">Mehr →</span></a>`).join('')}</div></div></section>`;
   },
   async kategorien(a) {
-    return `<section class="band feat" id="produkte"><div class="wrap">
-      <div class="feat-head">${a.kicker ? `<p class="feat-kicker">${esc(a.kicker)}</p>` : ''}<h2>${esc(a.ueberschrift)}</h2>${a.einleitung ? `<p class="lead">${esc(a.einleitung)}</p>` : ''}</div>
-      ${a.gruppen.map(g => `<div class="feat-group"><h3 class="feat-gt"><span class="ic">${symbol(g.titel, GRUPPEN_SYM)}</span>${esc(g.titel)}<small>${g.eintraege.length} Kategorien</small></h3>
-        <ul class="feat-grid">${g.eintraege.map((e, i) => `<li class="feat-item reveal" style="--i:${i % 4}"><span class="ic">${symbol(e, SYM_REGELN, (GRUPPEN_SYM.find(([re]) => re.test(g.titel)) || [0, 'cap'])[1])}</span><span class="t">${esc(e)}</span></li>`).join('')}</ul></div>`).join('')}
-      ${(a.absaetze || []).length || a.button ? `<div class="feat-foot"><div class="cols">${absaetze(a.absaetze)}</div>${a.button ? `<div class="btns">${btn(a.button)}</div>` : ''}</div>` : ''}
+    const gsym = (g) => (GRUPPEN_SYM.find(([re]) => re.test(g.titel)) || [0, 'cap'])[1];
+    return `<section class="band pf" id="produkte"><div class="wrap">
+      <div class="sec-head center">${a.kicker ? `<p class="kick">${esc(a.kicker)}</p>` : ''}<h2>${esc(a.ueberschrift)}</h2>${a.einleitung ? `<p class="lead">${esc(a.einleitung)}</p>` : ''}</div>
+      <div class="pf-acc">${a.gruppen.map((g, gi) => `<details class="pf-grp"${gi ? '' : ' open'}>
+        <summary><span class="pf-ic sym-${gsym(g)}">${symbol(g.titel, GRUPPEN_SYM)}</span><span class="pf-t">${esc(g.titel)}</span>
+          <span class="pf-n">${g.eintraege.length} ${esc(t('kategorien'))}</span><span class="pf-pm" aria-hidden="true"></span></summary>
+        <div class="pf-body">${g.bild ? `<div class="pf-photo">${img(g.bild, g.titel)}</div>` : ''}
+          <ul class="pf-tiles">${g.eintraege.map(e => `<li><span class="ic">${symbol(e, SYM_REGELN, gsym(g))}</span><span class="t">${esc(e)}</span></li>`).join('')}</ul></div>
+      </details>`).join('')}</div>
+      <div class="pf-foot">${(a.absaetze || []).length ? `<details class="pf-more"><summary>${esc(a.mehr_label || 'Mehr')}</summary><div class="cols">${absaetze(a.absaetze)}</div></details>` : '<span></span>'}
+        ${a.button ? btn(a.button) : ''}</div>
     </div></section>`;
+  },
+  async logoband(a) {
+    const h = await load('content/seiten/hersteller.json');
+    const list = (h.abschnitte.find(x => x.typ === 'hersteller') || { eintraege: [] }).eintraege.filter(e => e.logo);
+    const tiles = list.map(e => `<li><img src="${esc(e.logo)}" alt="${esc(e.name)}" loading="lazy" data-ph="${esc(e.name)}"></li>`).join('');
+    const label = a.link ? `${esc(a.link.label)} (${list.length})` : '';
+    return `<section class="logos" aria-label="${esc(a.kicker)}"><div class="wrap logos-head"><p class="kick">${esc(a.kicker)}</p>
+      <div class="logos-ctl"><button class="logos-pause" type="button" aria-pressed="false" data-pause="${esc(a.pause || 'Pause')}" data-play="${esc(a.weiter || 'Weiter')}">${esc(a.pause || 'Pause')}</button>
+      ${a.link ? `<a class="arrow" href="${href(a.link.link)}">${label} →</a>` : ''}</div></div>
+      <div class="logos-track"><ul class="logos-run">${tiles}</ul><ul class="logos-run" aria-hidden="true">${tiles}</ul></div></section>`;
+  },
+  async mehrwert(a) {
+    return `<section class="band light mw"><div class="wrap"><div class="sec-head"><p class="kick">${esc(a.kicker)}</p><h2>${esc(a.ueberschrift)}</h2></div>
+      <div class="mw-grid">${a.karten.map((k, i) => `<article class="mw-card reveal" style="--i:${i}">
+        <div class="illu">${window.beckmannIllu ? window.beckmannIllu(k.illustration) : ''}</div>
+        <h3>${esc(k.titel)}</h3><ul>${k.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+        ${k.link ? `<a class="arrow" href="${href(k.link.link)}">${esc(k.link.label)} →</a>` : ''}</article>`).join('')}</div></div></section>`;
+  },
+  async kompetenzen(a) {
+    return `<section class="band white komp"><div class="wrap komp-grid">
+      <div class="komp-media">${img(a.bild, a.bild_alt || '')}
+        ${a.box ? `<a class="komp-box" href="${href(a.box.link)}"><strong>${esc(a.box.titel)}</strong><span>${esc(a.box.text)}</span><i aria-hidden="true">→</i></a>` : ''}</div>
+      <div class="komp-copy"><p class="kick">${esc(a.kicker)}</p><h2>${esc(a.ueberschrift)}</h2><p>${esc(a.text)}</p>
+        <div class="komp-stats">${(a.zahlen || []).map(z => `<div><b data-count>${esc(z.wert)}</b><span>${esc(z.label)}</span></div>`).join('')}</div>
+        ${a.button ? btn(a.button, 'line') : ''}</div></div></section>`;
+  },
+  async arbeitsweise(a) {
+    const id = 'aw' + Math.random().toString(36).slice(2, 7), n = a.eintraege.length;
+    nachher.push(() => {
+      const root = document.getElementById(id); if (!root) return;
+      let cur = 0;
+      const show = (k) => {
+        cur = (k + n) % n;
+        root.querySelectorAll('.aw-panel').forEach((p, i) => { p.hidden = i !== cur; });
+        root.querySelectorAll('.aw-nav button[data-i]').forEach((b, i) => b.setAttribute('aria-current', i === cur ? 'step' : 'false'));
+      };
+      root.querySelectorAll('.aw-nav button[data-i]').forEach(b => b.onclick = () => show(+b.dataset.i));
+      root.querySelector('.aw-up').onclick = () => show(cur - 1);
+      root.querySelector('.aw-down').onclick = () => show(cur + 1);
+      show(0);
+    });
+    return `<section class="band aw"><div class="wrap aw-grid" id="${id}">${a.seitenlabel ? `<span class="aw-side" aria-hidden="true">${esc(a.seitenlabel)}</span>` : ''}
+      <div class="aw-main"><p class="kick">${esc(a.kicker)}</p>${a.eintraege.map((e, i) => `<div class="aw-panel"${i ? ' hidden' : ''}>
+        <div class="aw-no">${String(i + 1).padStart(2, '0')}<i>.</i></div><h2>${esc(e.titel)}</h2><p>${esc(e.text)}</p></div>`).join('')}
+        ${a.button ? `<div class="btns">${btn(a.button)}</div>` : ''}</div>
+      <nav class="aw-nav" aria-label="${esc(a.kicker)}"><button class="aw-up" type="button" aria-label="${esc(t('schritt_zurueck'))}">︿</button>
+        <ol>${a.eintraege.map((e, i) => `<li><button type="button" data-i="${i}"><span>${String(i + 1).padStart(2, '0')} · ${esc(e.kurz || e.titel)}</span><i></i></button></li>`).join('')}</ol>
+        <button class="aw-down" type="button" aria-label="${esc(t('schritt_vor'))}">﹀</button></nav>
+    </div></section>`;
+  },
+  async ansprechpartner(a) {
+    const tel = (a.telefon || '').replace(/[^\d+]/g, '').replace('+490', '+49');
+    return `<section class="ap"${a.hintergrund ? ` style="background-image:linear-gradient(90deg,rgba(7,22,38,.94),rgba(7,22,38,.78)),url('${esc(a.hintergrund)}')"` : ''}><div class="wrap"><div class="ap-card">
+      <div class="ap-photo">${img(a.bild, a.name)}</div>
+      <div class="ap-who"><p class="kick">${esc(a.kicker)}</p><h2>${esc(a.name)}</h2><p>${esc(a.funktion)} · Beckmann Elektronik</p></div>
+      <div class="ap-how"><a class="ap-tel" href="tel:${esc(tel)}">${esc(a.telefon)}</a><a href="mailto:${esc(a.email)}">${esc(a.email)}</a>
+        ${a.button ? btn(a.button) : ''}</div></div></div></section>`;
   },
   async schritte(a) {
     return `<section class="band alt"><div class="wrap"><h2>${esc(a.ueberschrift)}</h2><div class="steps">${a.eintraege.map((e, i) =>
@@ -125,7 +203,7 @@ const R = {
     const d = await load('content/produktwissen.json');
     const gruppen = [...new Set(d.eintraege.map(e => e.gruppe))];
     const id = 'pw' + Math.random().toString(36).slice(2, 7);
-    setTimeout(() => {
+    nachher.push(() => {
       const root = document.getElementById(id); if (!root) return;
       root.querySelectorAll('.chip').forEach(c => c.onclick = () => {
         root.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
@@ -138,9 +216,9 @@ const R = {
       <div class="acc">${d.eintraege.map(e => `<details data-g="${esc(e.gruppe)}"><summary>${esc(e.titel)}<span class="grp">${esc(e.gruppe)}</span></summary><div class="body">${absaetze(e.absaetze)}<a class="arrow" href="#/kontakt?thema=${encodeURIComponent(e.titel)}">Beratung anfragen →</a></div></details>`).join('')}</div>
     </div></section>`;
   },
-  async katalog(a) {
+  async katalog(a, ctx = {}) {
     const id = 'kt' + Math.random().toString(36).slice(2, 7);
-    load(a.datei).then(d => {
+    nachher.push(() => load(a.datei).then(d => {
       const root = document.getElementById(id); if (!root) return;
       const rows = d.artikel || [];
       const hs = [...new Set(rows.map(r => r.hersteller))].sort(), gs = [...new Set(rows.map(r => r.gruppe))].sort();
@@ -157,8 +235,9 @@ const R = {
           || `<tr><td colspan="4">Kein Treffer. Fragen Sie uns trotzdem – wir finden das passende Bauteil.</td></tr>`;
       };
       root.querySelectorAll('input,select').forEach(el => el.oninput = draw);
+      if (ctx.q) { root.querySelector('[name=q]').value = ctx.q; setTimeout(() => root.scrollIntoView({ block: 'start' }), 60); }
       draw();
-    }).catch(() => { const r = document.getElementById(id); if (r) r.querySelector('.count').textContent = 'Katalog konnte nicht geladen werden.'; });
+    }).catch(() => { const r = document.getElementById(id); if (r) r.querySelector('.count').textContent = 'Katalog konnte nicht geladen werden.'; }));
     return `<section class="band"><div class="wrap" id="${id}"><h2>${esc(a.ueberschrift)}</h2><p class="muted">${esc(a.text)}</p>
       <div class="search"><input name="q" id="katalog-suche" type="search" placeholder="z. B. MKS4, Varistor, 470V" aria-label="Suche"><select name="h" id="katalog-hersteller" aria-label="Hersteller"></select><select name="g" id="katalog-gruppe" aria-label="Gruppe"></select></div>
       <p class="count">Lädt …</p>
@@ -214,9 +293,11 @@ const R = {
     return `<section class="band"><div class="wrap"><div class="posts">${b.eintraege.map(postCard).join('')}</div></div></section>`;
   },
   async 'blog-vorschau'(a) {
-    const b = await load('content/blog.json');
-    return `<section class="band"><div class="wrap"><div class="split" style="margin-bottom:20px;align-items:end"><h2>${esc(a.ueberschrift)}</h2><div><a class="arrow" href="#/blog">Alle Artikel →</a></div></div>
-      <div class="posts">${b.eintraege.slice(0, a.anzahl || 3).map(postCard).join('')}</div></div></section>`;
+    const b = await load('content/blog.json'), tr = a.titel_uebersetzt || {};
+    const card = (p) => `<a class="pub" href="#/blog/${esc(p.slug)}">${p.illustration && window.beckmannIllu ? `<div class="illu">${window.beckmannIllu(p.illustration)}</div>` : img(p.bild, p.titel)}
+      <div class="in"><div class="meta">${datum(p.datum)} · ${esc(p.kategorie)}</div><h3>${esc(tr[p.slug] || p.titel)}</h3></div></a>`;
+    return `<section class="band light"><div class="wrap"><div class="sec-row"><h2>${esc(a.ueberschrift)}</h2><a class="arrow" href="${href('#/blog')}">${esc(a.link_label || t('alle_artikel'))} →</a></div>
+      <div class="pubs">${b.eintraege.slice(0, a.anzahl || 3).map(card).join('')}</div></div></section>`;
   },
   async rechtstext(a) {
     return `<section class="pagehead"><div class="wrap"><h1>${esc(a.ueberschrift)}</h1></div></section>
@@ -272,41 +353,62 @@ async function render(abschnitt, ctx) {
 }
 
 /* ---------- Kopf & Fuß ---------- */
-function shell(s) {
+let shellLang = '';
+function shell(s, path = '/') {
   const f = s.firma;
-  const nav = s.navigation.map(n => `<a href="${href(n.link)}" data-path="${esc(n.link.slice(1))}">${esc(n.label)}</a>`).join('');
+  shellLang = LANG;
+  const nav = s.navigation.map(n => `<a href="${href(n.link)}" data-path="${esc(n.link.slice(1))}"${n.hervorgehoben ? ' class="nav-cta"' : ''}>${esc(n.label)}</a>`).join('');
+  const sw = `<div class="lang" role="group" aria-label="${esc(t('sprache'))}"><a href="#${esc(path)}" data-lang="de" lang="de"${LANG === 'de' ? ' aria-current="true"' : ''}>DE</a><span aria-hidden="true">|</span><a href="#/en${esc(path === '/' ? '/' : path)}" data-lang="en" lang="en"${LANG === 'en' ? ' aria-current="true"' : ''}>EN</a></div>`;
   document.getElementById('top').innerHTML = `<div class="wrap">
-    <a class="brand" href="#/">${f.logo ? `<img src="${esc(f.logo)}" alt="${esc(f.name)}" width="244" height="40">` : `<span class="mark">B</span>${esc(f.name)}`}</a>
-    <nav class="nav" aria-label="Hauptmenü">${nav}</nav>
-    <details class="menu"><summary>Menü</summary><nav class="nav" aria-label="Menü">${nav}</nav></details></div>`;
+    <a class="brand" href="${href('#/')}">${f.logo ? `<img src="${esc(f.logo)}" alt="${esc(f.name)}" width="196" height="48">` : esc(f.name)}</a>
+    <nav class="nav" aria-label="${esc(t('menue'))}">${nav}</nav>${sw}
+    <details class="menu"><summary>${esc(t('menue'))}</summary><nav class="nav" aria-label="${esc(t('menue'))}">${nav}</nav></details></div>`;
   const ft = s.footer, nl = s.newsletter;
   const list = (l) => `<ul>${l.map(x => `<li><a href="${href(x.link)}">${esc(x.label)}</a></li>`).join('')}</ul>`;
   document.getElementById('foot').innerHTML = `<div class="wrap cols">
-    <div><h4>${esc(f.name)}</h4><p>${esc(f.slogan)}</p></div>
-    <div><h4>${esc(ft.kontakt_titel)}</h4><p>${esc(f.telefon)}<br>${esc(f.fax)} (Fax)<br>${esc(f.strasse)}<br>${esc(f.plz_ort)}<br><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>${list(ft.downloads)}</div>
-    <div><h4>Seiten</h4>${list(ft.spalte_links)}</div>
-    <div><h4>Rechtliches</h4>${list(ft.spalte_rechtliches)}</div>
-    <div><h4>${esc(nl.titel)}</h4><form class="nl" action="${esc(nl.action)}" method="post" target="_blank">
-      <span>${esc(nl.text)}</span><input type="email" name="email" id="nl-email" placeholder="${esc(nl.feld_label)}" aria-label="${esc(nl.feld_label)}" required>
+    <div><h4>${esc(f.name)}</h4><p>${esc(f.slogan)}</p>
+      <h4>${esc(nl.titel)}</h4><form class="nl" action="${esc(nl.action)}" method="post" target="_blank">
+      <input type="email" name="email" id="nl-email" placeholder="${esc(nl.feld_label)}" aria-label="${esc(nl.feld_label)}" required>
       <label class="check" for="nl-ok"><input type="checkbox" id="nl-ok" name="OPT_IN" value="1" required><span>${esc(nl.einwilligung)}</span></label>
-      <button class="btn small" type="submit">${esc(nl.button)}</button></form></div></div>
-    <div class="wrap legal">${esc(ft.copyright.replace('{jahr}', new Date().getFullYear()))} · ${esc(f.rechtsform)}</div>`;
+      <button class="btn small" type="submit">${esc(nl.button)}</button></form></div>
+    <div><h4>${esc(ft.kontakt_titel)}</h4><p>${esc(f.telefon)}<br>${esc(f.fax)} (Fax)<br>${esc(f.strasse)}<br>${esc(f.plz_ort)}<br><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></p>${list(ft.downloads)}</div>
+    <div><h4>${esc(ft.seiten_titel || 'Seiten')}</h4>${list(ft.spalte_links)}</div>
+    <div><h4>${esc(ft.rechtliches_titel || 'Rechtliches')}</h4>${list(ft.spalte_rechtliches)}</div></div>
+    <div class="wrap legal"><span>${esc(ft.copyright.replace('{jahr}', new Date().getFullYear()))}</span>${sw}</div>`;
 }
+
+/* Logo-Band anhalten, Suche im Kopfbereich */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.logos-pause'); if (!b) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.play : b.dataset.pause;
+  b.closest('.logos').classList.toggle('paused', on);
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('.hero-search'); if (!f) return;
+  e.preventDefault();
+  const q = f.querySelector('input').value.trim();
+  location.hash = link(f.dataset.ziel || '#/produkte') + (q ? '?q=' + encodeURIComponent(q) : '');
+});
 
 /* ---------- Router ---------- */
 async function route() {
   const main = document.getElementById('app');
   const raw = location.hash.replace(/^#/, '') || '/';
-  const [path, qs] = raw.split('?');
+  let [path, qs] = raw.split('?');
+  LANG = path === '/en' || path.startsWith('/en/') ? 'en' : 'de';
+  if (LANG === 'en') path = path.slice(3) || '/';
+  document.documentElement.lang = LANG;
   const ctx = Object.fromEntries(new URLSearchParams(qs || ''));
   try {
-    const s = await load('content/site.json');
+    const s = await load(LANG === 'en' ? 'content/en/site.json' : 'content/site.json');
+    shell(s, path);
     document.querySelectorAll('.nav a').forEach(a => {
       const p = a.dataset.path; a.toggleAttribute('aria-current', p === path || (p !== '/' && path.startsWith(p + '/')));
       if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
     });
     document.querySelector('.menu')?.removeAttribute('open');
-    let html = '', titel = '';
+    let html = '', titel = ''; nachher.length = 0;
     const seite = s.seiten.find(x => x.pfad === path);
     if (seite) {
       const p = await load(seite.datei); titel = p.titel;
@@ -334,6 +436,8 @@ async function route() {
     }
     if (!html) { titel = 'Seite nicht gefunden'; html = `<section class="pagehead"><div class="wrap"><h1>Seite nicht gefunden</h1><p>Diese Seite gibt es nicht (mehr).</p><div class="btns"><a class="btn" href="#/">Zur Startseite</a></div></div></section>`; }
     main.innerHTML = html;
+    nachher.splice(0).forEach(f => f());
+    if (LANG === 'en') main.querySelectorAll('a[href^="#/"]').forEach(a => a.setAttribute('href', link(a.getAttribute('href'))));
     document.title = titel ? `${titel} – ${s.firma.name}` : s.firma.name;
     bindForm(s);
     window.scrollTo(0, 0);
@@ -347,7 +451,6 @@ async function route() {
   }
 }
 
-load('content/site.json').then(shell).catch(() => {});
 addEventListener('hashchange', route);
 route();
 }
